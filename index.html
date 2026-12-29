@@ -603,7 +603,7 @@ const fmtMin=ms=>{const m=Math.round(ms/60e3);return m>=60?`${Math.floor(m/60)}-
 const exLeft=()=>(exS.lim||MOCK_MS)-(Date.now()-exS.t0-(exS.pt||0)-(exS.pz?Date.now()-exS.pz:0));
 const EK='aisec-exam-hist-v1',ES='aisec-exam-sess-v1',EC='aisec-exam-cfg-v1';
 let EX=[],exById={},exHist={},exS=null,exCol=null,exPend=new Map(),exTick=null,exRevAll=false;
-let exCfg={type:'practice',n:25,lv:['K','A','N'],pool:'all',eth:true,xd:false,mn:160,lin:true};
+let exCfg={type:'practice',n:25,lv:['K','A','N'],pool:'all',eth:true,xd:false,hints:false,mn:160,lin:true};
 try{exHist=JSON.parse(localStorage.getItem(EK)||'{}')||{}}catch(e){}
 try{Object.assign(exCfg,JSON.parse(localStorage.getItem(EC)||'{}'))}catch(e){}
 try{exS=JSON.parse(localStorage.getItem(ES)||'null')}catch(e){}
@@ -721,12 +721,12 @@ ${exReadinessHTML()}
 <div class="exrow"><span class="exl">Session</span><div class="seg" role="group" aria-label="Session type"><button data-ty="practice" aria-pressed="${pr}">Practice</button><button data-ty="mock" aria-pressed="${!pr}">Mock exam</button></div></div>
 ${pr?`<div class="exrow"><span class="exl">Levels</span><div class="chips" role="group" aria-label="Cognitive levels">${['K','A','N'].map(l=>chip('lv',l,exCfg.lv.includes(l),LV[l])).join('')}</div></div>
 <div class="exrow"><span class="exl">Include</span><div class="chips" role="group" aria-label="Which questions">${chip('pool','all',exCfg.pool==='all','All questions')}${chip('pool','new',exCfg.pool==='new','Not yet right')}${chip('pool','miss',exCfg.pool==='miss','Missed last time')}</div></div>
-<div class="exrow"><span class="exl">Focus</span><div class="chips" role="group" aria-label="Question focus">${chip('eth',1,!!exCfg.eth,'ISC2 ethics')}${chip('xd',1,!!exCfg.xd,'Cross-domain only')}</div></div>
+<div class="exrow"><span class="exl">Focus</span><div class="chips" role="group" aria-label="Question focus">${chip('eth',1,!!exCfg.eth,'ISC2 ethics')}${chip('xd',1,!!exCfg.xd,'Cross-domain only')}${chip('hints',1,!!exCfg.hints,'Show topic hints')}</div></div>
 <div class="exrow"><span class="exl">Length</span><div class="chips" role="group" aria-label="Number of questions">${[10,25,50,0].map(v=>chip('n',v,exCfg.n===v,v?v:'All')).join('')}</div></div>
-<p class="exnote">Domains follow the domain buttons above (${P.length} question${P.length===1?'':'s'} match). Unseen and missed items appear first. Right-click or click ✕ on any option to strike out distractors; after answering you see why every option succeeds or fails, an ISC2 mindset tip, and direct links to the study guide.</p>`
+<p class="exnote">Domains follow the domain buttons above (${P.length} question${P.length===1?'':'s'} match). Unseen and missed items appear first. Domain and subtopic labels stay hidden until after you answer so they don't spoil the topic. Right-click or click ✕ on any option to strike out distractors.</p>`
 :`<div class="exrow"><span class="exl">Length</span><div class="chips" role="group" aria-label="Number of questions">${MOCK_LENS.map(v=>chip('mn',v,exCfg.mn===v,v===160?'Full (160)':v)).join('')}</div></div>
 <div class="exrow"><span class="exl">Format</span><div class="seg" role="group" aria-label="Mock exam navigation"><button data-lin="1" aria-pressed="${!!exCfg.lin}">ISC2 linear (no back)</button><button data-lin="0" aria-pressed="${!exCfg.lin}">Flexible review</button></div></div>
-<p class="exnote">${exCfg.mn===160?'160 questions, the length of the real pilot exam,':exCfg.mn+' questions'} in the real exam's domain proportions (D1 10%, D2 17%, D3 19%, D4 18%, D5 19%, D6 17%) with a ${fmtMin(mockMs(exCfg.mn))} clock (~67.5 sec/question) and live pacing coach. ${exCfg.lin?'<b>Authentic ISC2 linear mode:</b> just like the Pearson PPC pilot exam, you cannot skip an item or go back once you advance.':'<b>Flexible review mode:</b> lets you move back and forth and flag items for practice review.'} Unseen questions are drawn first so consecutive mock exams stay fresh.</p>`}
+<p class="exnote">${exCfg.mn===160?'160 questions, the length of the real pilot exam,':exCfg.mn+' questions'} in the real exam's domain proportions (D1 10%, D2 17%, D3 19%, D4 18%, D5 19%, D6 17%) with a ${fmtMin(mockMs(exCfg.mn))} clock (~67.5 sec/question) and live pacing coach. ${exCfg.lin?'<b>Authentic ISC2 linear mode:</b> just like the Pearson PPC pilot exam, domain labels stay hidden and you cannot skip or go back once you advance.':'<b>Flexible review mode:</b> lets you move back and forth and flag items for practice review.'} Unseen questions are drawn first so consecutive mock exams stay fresh.</p>`}
 <button class="exgo" id="exStart" ${n?'':'disabled'}>${n?`Start ${n} question${n===1?'':'s'}`:'No questions match'}</button>
 </div>`;
 }
@@ -734,13 +734,13 @@ function exQ(){
  if(exS.pz){const N=exS.ids.length,done=exS.ans.filter(x=>x!=null).length;
   return `<div class="exbar"><span>Question ${exS.i+1} of ${N}</span><span id="exTime" class="extime" role="timer"></span><span class="expz">Paused</span></div>
 <div class="excard expause"><p class="exstem" id="exStem" tabindex="-1">Exam paused</p><p class="exnote">The clock is stopped and the question is hidden. ${done} of ${N} answered${!exS.lin&&exS.flag.some(Boolean)?`, ${exS.flag.filter(Boolean).length} flagged`:''}. Your progress is saved, so you can close the page and come back.</p><button class="exgo" data-act="resume">Resume exam</button></div>`}
- const i=exS.i,q=exById[exS.ids[i]],N=exS.ids.length,a=exS.ans[i],pr=exS.type==='practice',lin=!!exS.lin,shown=pr&&a!=null,d=edn(q),elims=exElimRow(i);
+ const i=exS.i,q=exById[exS.ids[i]],N=exS.ids.length,a=exS.ans[i],pr=exS.type==='practice',lin=!!exS.lin,shown=pr&&a!=null,reveal=shown||(pr&&!!exCfg.hints),d=edn(q),stripe=reveal?EXC(d):'#8f7aa8',elims=exElimRow(i);
  const opts=exS.ord[i].map((oi,k)=>{let cl='',mk='ABCD'[k];
   if(shown){if(oi===0){cl='ok';mk='✓'}else if(k===a){cl='bad';mk='✗'}else cl='dim'}else if(k===a)cl='sel';else if(elims[k])cl='elim';
   return `<div class="exo-wrap"><button class="qo exo ${cl}" data-k="${k}" ${shown?'disabled':''} aria-pressed="${k===a}"><span class="qk" aria-hidden="true">${mk}</span><span>${esc(q.o[oi])}</span></button><button class="elim-btn" data-elim="${k}" ${shown?'disabled':''} aria-pressed="${!!elims[k]}" title="Strike out choice ${'ABCD'[k]} (or right-click choice)" aria-label="Strike out choice ${'ABCD'[k]}">✕</button></div>`}).join('');
  const done=exS.ans.filter(x=>x!=null).length,right=exS.ids.filter((_,j)=>exOK(j)).length,last=i===N-1;
- let h=`<div class="exbar"><span>Question ${i+1} of ${N}</span><span class="extag" style="--dc:${EXC(d)}">${dLabel(d)}${pr?' · '+esc(q.b):''}</span>${pr?`<span class="exlv">${LV[q.l]}</span>`:''}${pr&&q.xd?'<span class="exxd">Cross-domain</span>':''}${pr?`<span>${right} of ${done} right</span>`:`<span id="exTime" class="extime" role="timer"></span><span id="exPace" class="expace"></span>`}<span class="exbtns">${pr?'':'<button class="exend" data-act="pause">Pause</button>'}<button class="exend" data-act="end">${pr?'End session':'Submit exam'}</button></span></div>
-<div class="excard" style="--dc:${EXC(d)}"><div class="meta"><b>${pr?esc(q.b+' '+shortSec(q.t)):(lin?'ISC2 linear mock · no backtracking':'Timed mock exam')}</b></div><p class="exstem" id="exStem" tabindex="-1">${esc(q.s)}</p></div>
+ let h=`<div class="exbar"><span>Question ${i+1} of ${N}</span>${reveal?`<span class="extag" style="--dc:${EXC(d)}">${dLabel(d)} · ${esc(q.b)}</span><span class="exlv">${LV[q.l]}</span>${q.xd?'<span class="exxd">Cross-domain</span>':''}`:''}${pr?`<span>${right} of ${done} right</span>`:`<span id="exTime" class="extime" role="timer"></span><span id="exPace" class="expace"></span>`}<span class="exbtns">${pr?'':'<button class="exend" data-act="pause">Pause</button>'}<button class="exend" data-act="end">${pr?'End session':'Submit exam'}</button></span></div>
+<div class="excard" style="--dc:${stripe}"><div class="meta"><b>${reveal?esc(q.b+' '+shortSec(q.t)):(pr?'Practice item · topic revealed after answering':(lin?'ISC2 linear mock · no backtracking':'Timed mock exam'))}</b></div><p class="exstem" id="exStem" tabindex="-1">${esc(q.s)}</p></div>
 <div class="exopts" role="group" aria-label="Answer choices">${opts}</div>`;
  if(shown){const ok=exOK(i);h+=`<div class="exwhy ${ok?'ok':'bad'}" aria-live="polite"><b>${ok?'Correct.':'Not quite. The answer is “'+esc(q.o[0])+'”.'}</b><p>${esc(q.r)}</p>${exTipHTML(q)}${exStudy(q)}</div>`}
  if(pr)h+=`<div class="exnav"><button class="main" data-act="next">${a==null?(last?'Skip and see results':'Skip'):(last?'See results':'Next question')}</button></div>`;
@@ -795,6 +795,7 @@ $('exam').addEventListener('click',e=>{
  if(D.pool){exCfg.pool=D.pool;exSaveCfg();return exRender()}
  if(D.eth){exCfg.eth=!exCfg.eth;exSaveCfg();return exRender()}
  if(D.xd){exCfg.xd=!exCfg.xd;exSaveCfg();return exRender()}
+ if(D.hints){exCfg.hints=!exCfg.hints;exSaveCfg();return exRender()}
  if(D.n!=null){exCfg.n=+D.n;exSaveCfg();return exRender()}
  if(D.mn!=null){exCfg.mn=+D.mn;exSaveCfg();return exRender()}
  if(D.rev){exRevAll=D.rev==='all';return exRender()}
