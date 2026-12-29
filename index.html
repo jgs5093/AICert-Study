@@ -56,7 +56,7 @@ nav.top{padding:8px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-ite
 <header>
 <h1>AI security flash cards</h1>
 <div class="prog">
-<p><b id="kn">0</b> of <b id="tot">996</b> <span id="unit">cards known</span> <span id="sync"></span></p>
+<p><b id="kn">0</b> of <b id="tot">1056</b> <span id="unit">cards known</span> <span id="sync"></span></p>
 <div class="bars" id="bars"></div>
 </div>
 </header>
@@ -213,11 +213,32 @@ body.exm #stage,body.exm #idx{display:none!important}
 .exstudy a:hover{color:#fff}
 .exstudy small{font-size:13px}
 .exstudy i{color:#eadff0}
+.exxd{border:1px solid #8b5cf6;color:#d6c2ff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.expace{font-size:13px;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--mut);font-variant-numeric:tabular-nums}
+.expace.ahead{border-color:#3ecf8e;color:#3ecf8e}
+.expace.behind{border-color:#ffb35c;color:#ffb35c}
+.exo-wrap{display:flex;gap:6px;align-items:stretch}
+.exo-wrap .exo{flex:1}
+.qo.elim{opacity:.42}
+.qo.elim>span:last-child{text-decoration:line-through}
+.elim-btn{flex:none;width:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);font-size:15px;display:grid;place-items:center}
+.elim-btn:hover:not(:disabled){border-color:var(--rose);color:var(--ink)}
+.elim-btn[aria-pressed=true]{border-color:var(--rose);color:var(--rose);background:#3a1f2e}
+.elim-btn:disabled{opacity:.35;cursor:default}
+.extip{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);border-left:3px solid var(--rose);font-size:14px;color:#eadff0}
+.extip span{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);margin-bottom:2px}
+.exready{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.exready-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.exready-h b{font:600 15px/1.2 "Inter Tight",Inter,sans-serif;color:var(--ink)}
+.exready-h small{color:var(--mut);font-size:13px}
+.excraft{font-size:14px;color:var(--mut);margin:0}
+.excraft a{color:#c9b6ff;font-weight:500}
 </style>
 <section id="exam" hidden aria-label="Exam prep"></section>
 <section id="stage" aria-label="Flash card">
 <div class="opts" id="ropts" hidden>
 <label><input type="checkbox" id="onlyUnk" checked> Only cards I don't know yet</label>
+<label id="revWrap" hidden><input type="checkbox" id="revQuiz"> Ask term → pick definition</label>
 <span id="pool"></span>
 </div>
 <button class="scene" id="scene" aria-label="Flash card, press to flip">
@@ -280,19 +301,19 @@ body.exm #stage,body.exm #idx{display:none!important}
 
 <script>
 {
-const DOM=['','AI concepts and security fundamentals','Governance, ethics, risk and compliance','Data management, privacy and model security','Secure architecture, engineering and IAM','Secure operations and incident response','Threats, testing and lifecycle management'];
-const DC=['','#3b6fe0','#8b5cf6','#14998a','#d4881c','#e0456e','#7c8796'];
+const DOM=['ISC2 ethics and exam craft','AI concepts and security fundamentals','Governance, ethics, risk and compliance','Data management, privacy and model security','Secure architecture, engineering and IAM','Secure operations and incident response','Threats, testing and lifecycle management'];
+const DC=['#c79a2e','#3b6fe0','#8b5cf6','#14998a','#d4881c','#e0456e','#7c8796'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LK='aisec-flash-known-v1',LS='aisec-flash-ui-v1';
-let cards=[],byId={},known=new Set(),mode='browse',doms=new Set([1,2,3,4,5,6]),cur=0,flipped=false,q='',iflt='all',onlyUnk=true,bag=[],hist=[],hpos=-1;
+let cards=[],byId={},known=new Set(),mode='browse',doms=new Set([0,1,2,3,4,5,6]),cur=0,flipped=false,q='',iflt='all',onlyUnk=true,revQuiz=false,bag=[],hist=[],hpos=-1;
 let db=null,col=null,uid=null,pending=new Map(),qz=null,score={r:0,t:0},DT=[],TT=[],TN=[];
 try{const k=JSON.parse(localStorage.getItem(LK)||'[]');known=new Set(k)}catch(e){}
-try{const u=JSON.parse(localStorage.getItem(LS)||'{}');if(u.doms)doms=new Set(u.doms);if(typeof u.onlyUnk=='boolean')onlyUnk=u.onlyUnk;if(u.cur)cur=u.cur;if(u.mode)mode=u.mode}catch(e){}
+try{const u=JSON.parse(localStorage.getItem(LS)||'{}');if(u.doms){doms=new Set(u.doms);if(u.doms.length===6&&!u.doms.includes(0)&&u.v!==2)doms.add(0)}if(typeof u.onlyUnk=='boolean')onlyUnk=u.onlyUnk;if(typeof u.revQuiz=='boolean')revQuiz=u.revQuiz;if(u.cur)cur=u.cur;if(u.mode)mode=u.mode}catch(e){}
 if(['#random','#browse','#quiz','#exam'].includes(location.hash))mode=location.hash.slice(1);
-const saveUI=()=>{try{localStorage.setItem(LS,JSON.stringify({doms:[...doms],onlyUnk,cur:cards[cur]?.id,mode}))}catch(e){}};
+const saveUI=()=>{try{localStorage.setItem(LS,JSON.stringify({v:2,doms:[...doms],onlyUnk,revQuiz,cur:cards[cur]?.id,mode}))}catch(e){}};
 const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify([...known]))}catch(e){}};
-const dn=c=>+c.n[0];
+const dn=c=>c.n[0]==='E'?0:+c.n[0];
 
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const STOP=new Set('that this with from into such their they them what when where which while about after before other than then there these those your have more most also only each every some used uses using like does will would could should been being were over under very much many make makes made just same itself because without within across between'.split(' '));
@@ -420,17 +441,20 @@ const isAcrOnly=t=>{const tk=t.replace(/\([^)]*\)/g,' ').split(/[\s\/-]+/).filte
 const acrTok=x=>(x.match(/[A-Z]/g)||[]).length>=2&&!/^[IVX]+$/.test(x);
 const isAcr=c=>{if(isAcrOnly(c.t))return true;const m=L(c).match(/\(([^)]*)\)\s*$/);return !!m&&m[1].split(/[\s,\/-]+/).some(acrTok)};
 function shuffle(a){for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a}
-function newQ(i){return {i,opts:shuffle([i,...distractors(i)]),picked:null,was:known.has(cards[i].id)}}
+function newQ(i){return {i,opts:shuffle([i,...distractors(i)]),picked:null,was:known.has(cards[i].id),rev:revQuiz}}
 const qOpen=()=>mode==='quiz'&&qz&&qz.picked==null;
 function renderQ(){
- if(!qz)return;const done=qz.picked!=null;
+ if(!qz)return;const done=qz.picked!=null,rv=!!qz.rev;
+ $('qq').textContent=rv?'Which definition matches this term?':'Which term matches this definition?';
+ $('qopts').style.gridTemplateColumns=rv?'minmax(0,1fr)':'';
  $('qopts').innerHTML=qz.opts.map((j,k)=>{let cl='',mk=k+1;
   if(done){if(j===qz.i){cl='ok';mk='✓'}else if(k===qz.picked){cl='bad';mk='✗'}else cl='dim'}
-  return `<button class="qo ${cl}" data-k="${k}" ${done?'disabled':''}><span class="qk" aria-hidden="true">${mk}</span>${esc(L(cards[j]))}</button>`}).join('');
+  const txt=rv?(cards[j].q||cards[j].d):L(cards[j]);
+  return `<button class="qo ${cl}" data-k="${k}" ${done?'disabled':''} style="${rv?'font-weight:400;font-size:15px':''}"><span class="qk" aria-hidden="true">${mk}</span><span>${esc(txt)}</span></button>`}).join('');
  const f=$('qfb');
  if(!done){f.textContent='';f.className='qfb'}
  else if(qz.opts[qz.picked]===qz.i){f.textContent=qz.was?'Correct. This card was already marked known.':'Correct. Marked as known.';f.className='qfb ok'}
- else{f.textContent=`Not quite. The answer is "${L(cards[qz.i])}".`;f.className='qfb bad'}
+ else{f.textContent=rv?`Not quite. Correct definition: ${cards[qz.i].d}`:`Not quite. The answer is "${L(cards[qz.i])}".`;f.className='qfb bad'}
  $('next').textContent=done?'Next question':'Skip';
  $('flipB').disabled=!done;
 }
@@ -444,11 +468,13 @@ function ctlVis(){
  const e=$('scene').hidden,q=mode==='quiz';
  $('prev').hidden=e||q;$('know').hidden=e||q;$('flipB').hidden=e;
  $('quiz').hidden=!q||e;$('ctl').classList.toggle('q',q&&!e);document.body.classList.toggle('quizm',q);
+ $('revWrap').hidden=!q;$('revQuiz').checked=revQuiz;
  $('keys').textContent=q?'Keys: 1–4 answer · → next · Space flip after answering':'Keys: Space flip · K known · ← → move';
  if(!q){$('next').textContent='Next';$('flipB').disabled=false}
 }
 function chips(){
- $('chips').innerHTML=[1,2,3,4,5,6].map(d=>`<button class="chip" data-d="${d}" aria-pressed="${doms.has(d)}" title="${esc(DOM[d])}"><span class="dot" style="background:${DC[d]};display:inline-block;margin-right:6px;vertical-align:-1px"></span>Domain ${d}</button>`).join('');
+ const ds=mode==='exam'?[1,2,3,4,5,6]:[1,2,3,4,5,6,0];
+ $('chips').innerHTML=ds.map(d=>`<button class="chip" data-d="${d}" aria-pressed="${doms.has(d)}" title="${esc(DOM[d])}"><span class="dot" style="background:${DC[d]};display:inline-block;margin-right:6px;vertical-align:-1px"></span>${d?'Domain '+d:'Ethics & craft'}</button>`).join('');
 }
 function bars(){
  if(mode==='exam')return exBars();
@@ -468,12 +494,12 @@ function browseList(){
 function index(){
  const L=browseList(),open=!!q.trim()||iflt!=='all',hl=qOpen()?-1:cur;
  $('cnt').textContent=`${L.length} card${L.length===1?'':'s'}`;
- let h='',d0=0,s0='';
+ let h='';
  const groups={};
  for(const i of L){const c=cards[i];(groups[dn(c)]??={});(groups[dn(c)][c.n]??=[]).push(i)}
- for(const d of Object.keys(groups)){
+ for(const d of [1,2,3,4,5,6,0].filter(x=>groups[x])){
   const secs=groups[d],n=Object.values(secs).flat().length,curIn=Object.values(secs).flat().includes(hl);
-  h+=`<details ${open||curIn?'open':''}><summary><span class="dot" style="background:${DC[d]}"></span>Domain ${d}<small>${n}</small></summary>`;
+  h+=`<details ${open||curIn?'open':''}><summary><span class="dot" style="background:${DC[d]}"></span>${d?'Domain '+d:'Ethics & exam craft'}<small>${n}</small></summary>`;
   for(const s of Object.keys(secs)){const ids=secs[s],c0=cards[ids[0]];
    h+=`<details class="sec" ${open||ids.includes(hl)?'open':''}><summary>${esc(s+' '+c0.s.replace(/\s*\((e\.g\.|i\.e\.).*$/,''))}<small>${ids.filter(i=>known.has(cards[i].id)).length}/${ids.length}</small></summary>`;
    h+=ids.map(i=>`<button class="row" data-i="${i}" aria-current="${i===hl}">${esc(cards[i].t)}${known.has(cards[i].id)?'<span class="ck" aria-label="known">✓</span>':''}</button>`).join('');
@@ -484,16 +510,18 @@ function index(){
  $('list').innerHTML=h||'<p class="cnt">No cards match.</p>';
 }
 function show(i,keepFlip){
- const c=cards[i];if(!c)return;cur=i;if(!keepFlip)flipped=mode==='quiz';const hide=qOpen()&&qz.i===i;
+ const c=cards[i];if(!c)return;cur=i;const hide=qOpen()&&qz.i===i,rv=hide&&!!qz.rev;
+ if(!keepFlip)flipped=mode==='quiz'&&!revQuiz;
  const d=dn(c),sc=$('scene');
  sc.style.setProperty('--dc',DC[d]);sc.classList.toggle('isk',known.has(c.id));
  $('flip').classList.toggle('on',flipped);
- $('fD').textContent='Domain '+d;$('fN').textContent=c.n;$('fT').textContent=c.t;
+ $('fD').textContent=d?'Domain '+d:'Ethics & craft';$('fN').textContent=c.n;$('fT').textContent=c.t;
  $('fS').textContent=c.n+' '+c.s.replace(/\s*\((e\.g\.|i\.e\.).*$/,'');
  $('bN').textContent=c.n;$('bT').textContent=c.t;$('bD').textContent=c.d;
  $('bX').textContent=c.x;$('bX').hidden=!c.x;
  sc.setAttribute('aria-label',(flipped?'Definition: '+c.d:'Term: '+c.t)+'. Press to flip.');
- if(hide){$('fT').textContent='?';$('bT').textContent='Which term?';$('bD').innerHTML=maskHTML({...c,t:L(c),d:c.q||c.d},qz.opts.filter(j=>j!==qz.i).map(j=>L(cards[j])));$('bX').hidden=true;sc.setAttribute('aria-label','Definition, with the term blanked out: '+$('bD').textContent.replace(/\s+/g,' ')+'. Choose the matching term below.')}
+ if(hide&&!rv){$('fT').textContent='?';$('bT').textContent='Which term?';$('bD').innerHTML=maskHTML({...c,t:L(c),d:c.q||c.d},qz.opts.filter(j=>j!==qz.i).map(j=>L(cards[j])));$('bX').hidden=true;sc.setAttribute('aria-label','Definition, with the term blanked out: '+$('bD').textContent.replace(/\s+/g,' ')+'. Choose the matching term below.')}
+ else if(hide&&rv){$('fS').textContent='Pick the matching definition below';$('bD').textContent='?';$('bX').hidden=true;sc.setAttribute('aria-label','Term: '+c.t+'. Choose the matching definition below.')}
  const k=known.has(c.id);$('know').textContent=k?'Known ✓ (undo)':'Mark known';$('know').classList.toggle('done',k);
  pos();saveUI();ctlVis();
  for(const r of document.querySelectorAll('.row[aria-current=true]'))r.setAttribute('aria-current','false');
@@ -502,7 +530,7 @@ function show(i,keepFlip){
 function pos(){
  if(mode==='browse'){const L=browseList(),p=L.indexOf(cur);$('pos').textContent=p<0?'This card is outside the current filter':`Card ${p+1} of ${L.length}`;$('prev').disabled=p<=0&&p!==-1?true:false;$('next').disabled=p>=L.length-1&&p!==-1}
  else{const n=poolList().length;$('pool').textContent=`${n} card${n===1?'':'s'} in the pool`;$('next').disabled=false;
-  if(mode==='quiz')$('pos').textContent=score.t?`${score.r} of ${score.t} correct this session`:'Pick the term that matches the definition';
+  if(mode==='quiz')$('pos').textContent=score.t?`${score.r} of ${score.t} correct this session`:(revQuiz?'Pick the definition that matches the term':'Pick the term that matches the definition');
   else{$('pos').textContent=`${hpos+1} drawn this session`;$('prev').disabled=hpos<=0}}
 }
 function poolList(){return cards.map((c,i)=>i).filter(i=>inDom(cards[i])&&(!onlyUnk||!known.has(cards[i].id)))}
@@ -523,8 +551,9 @@ function emptyState(on){
 function setMode(m){
  mode=m;$('mBrowse').setAttribute('aria-pressed',m==='browse');$('mRandom').setAttribute('aria-pressed',m==='random');$('mQuiz').setAttribute('aria-pressed',m==='quiz');$('mExam').setAttribute('aria-pressed',m==='exam');
  document.body.classList.toggle('exm',m==='exam');$('exam').hidden=m!=='exam';
- $('ropts').hidden=m==='browse'||m==='exam';if(m!=='quiz')qz=null;$('onlyUnk').checked=onlyUnk;
+ $('ropts').hidden=m==='browse'||m==='exam';if(m!=='quiz')qz=null;$('onlyUnk').checked=onlyUnk;$('revQuiz').checked=revQuiz;
  try{history.replaceState(null,'','#'+m)}catch(e){}
+ chips();
  if(m==='exam'){exRender()}
  else{clearInterval(exTick);exTick=null;if(m!=='browse'){hist=[];hpos=-1;bag=[];draw()}else{emptyState(false);const L=browseList();show(L.includes(cur)?cur:(L[0]??cur));index()}}
  bars();saveUI();
@@ -553,6 +582,7 @@ $('chips').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d
 $('scene').onclick=flip;$('flipB').onclick=flip;$('know').onclick=toggleKnown;
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('onlyUnk').onchange=e=>{onlyUnk=e.target.checked;bag=[];saveUI();pos();if($('scene').hidden)draw()};
+$('revQuiz').onchange=e=>{revQuiz=e.target.checked;saveUI();if(mode==='quiz')draw()};
 $('q').oninput=e=>{q=e.target.value;index();pos()};
 document.querySelector('.ifl').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;iflt=b.dataset.f;for(const x of document.querySelectorAll('.ifl .chip'))x.setAttribute('aria-pressed',x===b);index();pos()};
 $('list').onclick=e=>{const r=e.target.closest('.row');if(!r)return;if(mode!=='browse')setMode('browse');show(+r.dataset.i);if(innerWidth<900)$('stage').scrollIntoView({behavior:'smooth',block:'start'})};
@@ -565,7 +595,7 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||e
 addEventListener('hashchange',()=>{const m=location.hash.slice(1);if(['browse','random','quiz','exam'].includes(m)&&m!==mode)setMode(m)});
 // ---------- Exam prep ----------
 const LV={K:'Knowledge',A:'Application',N:'Analysis'};
-const MOCK={1:16,2:27,3:31,4:29,5:30,6:27},MOCK_MS=3*3600e3,MOCK_LENS=[10,25,50,160];
+const MOCK={1:16,2:27,3:31,4:29,5:30,6:27},WT={1:10,2:17,3:19,4:18,5:19,6:17},MOCK_MS=3*3600e3,MOCK_LENS=[10,25,50,160];
 const mockMs=n=>Math.round(n*MOCK_MS/160/60e3)*60e3;
 function mockAlloc(n){const r=[1,2,3,4,5,6].map(d=>({d,x:MOCK[d]*n/160}));r.forEach(o=>o.c=Math.floor(o.x));let left=n-r.reduce((a,o)=>a+o.c,0);[...r].sort((a,b)=>(b.x-b.c)-(a.x-a.c)).forEach(o=>{if(left>0){o.c++;left--}});const m={};r.forEach(o=>m[o.d]=o.c);return m}
 const fmtHMS=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;return `${h}:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`};
@@ -573,7 +603,7 @@ const fmtMin=ms=>{const m=Math.round(ms/60e3);return m>=60?`${Math.floor(m/60)}-
 const exLeft=()=>(exS.lim||MOCK_MS)-(Date.now()-exS.t0-(exS.pt||0)-(exS.pz?Date.now()-exS.pz:0));
 const EK='aisec-exam-hist-v1',ES='aisec-exam-sess-v1',EC='aisec-exam-cfg-v1';
 let EX=[],exById={},exHist={},exS=null,exCol=null,exPend=new Map(),exTick=null,exRevAll=false;
-let exCfg={type:'practice',n:25,lv:['K','A','N'],pool:'all',eth:true,mn:160};
+let exCfg={type:'practice',n:25,lv:['K','A','N'],pool:'all',eth:true,xd:false,mn:160,lin:true};
 try{exHist=JSON.parse(localStorage.getItem(EK)||'{}')||{}}catch(e){}
 try{Object.assign(exCfg,JSON.parse(localStorage.getItem(EC)||'{}'))}catch(e){}
 try{exS=JSON.parse(localStorage.getItem(ES)||'null')}catch(e){}
@@ -583,38 +613,57 @@ const exSaveHist=()=>{try{localStorage.setItem(EK,JSON.stringify(exHist))}catch(
 const edn=q=>q.b[0]==='E'?0:+q.b[0];
 const EXC=d=>d?DC[d]:'#c79a2e',dLabel=d=>d?'Domain '+d:'ISC2 ethics';
 const rdHTML=t=>esc(t).replace(/\*([^*]+)\*/g,'<i>$1</i>');
+const exTipHTML=q=>q.tip?`<div class="extip"><span>ISC2 mindset</span>${esc(q.tip)}</div>`:'';
 const exStudy=q=>q.sec?`<div class="exstudy"><p><span>Study</span><a href="guide.html#${q.sec}">${edn(q)?'§'+esc(q.b)+' '+esc(shortSec(q.t)):'Professional ethics: '+esc(q.t)}</a> <small>in the study guide</small></p>${q.rd?`<p><span>Official reading</span>${rdHTML(q.rd)}</p>`:''}</div>`:'';
 const shortSec=t=>t.replace(/\s*\((e\.g\.|i\.e\.).*$/,'');
 const exOK=(i)=>exS.ans[i]!=null&&exS.ord[i][exS.ans[i]]===0;
+const exElimRow=(i)=>{if(!exS.elim)exS.elim=exS.ids.map(()=>[false,false,false,false]);return exS.elim[i]||(exS.elim[i]=[false,false,false,false])};
 function exRecord(id,ok){
  const h=exHist[id]||{n:0,c:0},v={ok,n:(h.n||0)+1,c:(h.c||0)+(ok?1:0),at:Date.now()};exHist[id]=v;exSaveHist();if(mode==='exam')bars();
  if(exCol){exPend.set(id,v);exCol.doc(id).set(v).then(()=>{if(exPend.get(id)===v)exPend.delete(id)},()=>{exPend.delete(id);setSync('Couldn\'t save to your account; kept on this device')})}
 }
-function exPool(){return EX.filter(q=>(edn(q)?doms.has(edn(q)):exCfg.eth)&&exCfg.lv.includes(q.l)&&(exCfg.pool==='all'||(exCfg.pool==='new'?!exHist[q.id]?.ok:!!exHist[q.id]&&!exHist[q.id].ok)))}
+function exPool(){return EX.filter(q=>(edn(q)?doms.has(edn(q)):exCfg.eth)&&exCfg.lv.includes(q.l)&&(!exCfg.xd||!!q.xd)&&(exCfg.pool==='all'||(exCfg.pool==='new'?!exHist[q.id]?.ok:!!exHist[q.id]&&!exHist[q.id].ok)))}
 function exBars(){
  const t=[0,0,0,0,0,0,0],k=[0,0,0,0,0,0,0];
  for(const q of EX){t[edn(q)]++;if(exHist[q.id]?.ok)k[edn(q)]++}
  $('bars').innerHTML=[1,2,3,4,5,6].map(d=>`<div><div class="bar"><i style="width:${t[d]?k[d]/t[d]*100:0}%"></i></div><div class="bl">D${d} ${k[d]}/${t[d]}</div></div>`).join('');
  $('kn').textContent=k.reduce((a,b)=>a+b,0);$('tot').textContent=EX.length;$('unit').textContent='exam questions right on the last try';
 }
+function exPrioritize(arr){
+ const unseen=shuffle(arr.filter(q=>!exHist[q.id]));
+ const missed=shuffle(arr.filter(q=>exHist[q.id]&&!exHist[q.id].ok));
+ const knownQ=shuffle(arr.filter(q=>exHist[q.id]?.ok));
+ return [...unseen,...missed,...knownQ];
+}
 function exStart(type,ids){
  let qs;
  if(ids)qs=ids.map(id=>exById[id]).filter(Boolean);
- else if(type==='mock'){const al=mockAlloc(exCfg.mn);qs=[];for(const d of [1,2,3,4,5,6])qs.push(...shuffle(EX.filter(q=>edn(q)===d)).slice(0,al[d]));shuffle(qs)}
- else{qs=shuffle(exPool());if(exCfg.n)qs=qs.slice(0,exCfg.n)}
+ else if(type==='mock'){const al=mockAlloc(exCfg.mn);qs=[];for(const d of [1,2,3,4,5,6])qs.push(...exPrioritize(EX.filter(q=>edn(q)===d)).slice(0,al[d]));shuffle(qs)}
+ else{qs=exPrioritize(exPool());if(exCfg.n)qs=qs.slice(0,exCfg.n)}
  if(!qs.length)return;
- exS={type,ids:qs.map(q=>q.id),ord:qs.map(()=>shuffle([0,1,2,3])),ans:qs.map(()=>null),flag:qs.map(()=>false),i:0,t0:Date.now(),done:false,pt:0,pz:0};
+ exS={type,lin:type==='mock'&&!ids?!!exCfg.lin:false,ids:qs.map(q=>q.id),ord:qs.map(()=>shuffle([0,1,2,3])),ans:qs.map(()=>null),flag:qs.map(()=>false),elim:qs.map(()=>[false,false,false,false]),i:0,t0:Date.now(),done:false,pt:0,pz:0};
  if(type==='mock'&&!ids)exS.lim=mockMs(qs.length);
  exRevAll=false;exSave();exRender(true);
 }
 function exPick(k){
  if(!exS||exS.done||exS.pz)return;const i=exS.i;
- if(exS.type==='practice'){if(exS.ans[i]!=null)return;exS.ans[i]=k;exRecord(exS.ids[i],exOK(i))}
- else exS.ans[i]=k;
+ if(exS.type==='practice'){if(exS.ans[i]!=null)return;exS.ans[i]=k;exElimRow(i)[k]=false;exRecord(exS.ids[i],exOK(i))}
+ else{exS.ans[i]=k;exElimRow(i)[k]=false}
  exSave();exRender();
  const f=exS.type==='practice'?document.querySelector('#exam .exnav .main'):null;if(f)f.focus();
 }
-function exGo(i){if(!exS||exS.done||exS.pz||i<0||i>=exS.ids.length)return;exS.i=i;exSave();exRender(true)}
+function exToggleElim(k){
+ if(!exS||exS.done||exS.pz)return;const i=exS.i;
+ if(exS.type==='practice'&&exS.ans[i]!=null)return;
+ const row=exElimRow(i);row[k]=!row[k];
+ if(row[k]&&exS.ans[i]===k&&exS.type==='mock')exS.ans[i]=null;
+ exSave();exRender();
+}
+function exGo(i){
+ if(!exS||exS.done||exS.pz||i<0||i>=exS.ids.length)return;
+ if(exS.lin&&i<exS.i)return;
+ exS.i=i;exSave();exRender(true);
+}
 function exFinish(){
  if(!exS||exS.done)return;
  if(exS.pz){exS.pt=(exS.pt||0)+Date.now()-exS.pz;exS.pz=0}
@@ -626,6 +675,15 @@ function exTime(){
  const left=exLeft();
  if(left<=0&&!exS.pz){exFinish();return}
  el.textContent=`${fmtHMS(left)} left`;el.classList.toggle('low',left<Math.min(15*60e3,(exS.lim||MOCK_MS)/8));
+ const pe=$('exPace');
+ if(pe){
+  const lim=exS.lim||MOCK_MS,elapsed=Math.max(0,lim-left),done=exS.ans.filter(x=>x!=null).length;
+  const expected=(done+(exS.ans[exS.i]==null?0.5:0))*(lim/exS.ids.length);
+  const diffMin=Math.round((expected-elapsed)/60000);
+  if(Math.abs(diffMin)<=1){pe.textContent='On pace';pe.className='expace'}
+  else if(diffMin>1){pe.textContent=`+${diffMin}m ahead`;pe.className='expace ahead'}
+  else{pe.textContent=`${diffMin}m behind`;pe.className='expace behind'}
+ }
 }
 function exPause(on){
  if(!exS||exS.done||exS.type!=='mock')return;
@@ -633,41 +691,63 @@ function exPause(on){
  else if(!on&&exS.pz){exS.pt=(exS.pt||0)+Date.now()-exS.pz;exS.pz=0}
  exSave();exRender(true);
 }
+function exReadinessHTML(){
+ const rows=[1,2,3,4,5,6].map(d=>{
+  const qs=EX.filter(q=>edn(q)===d),seen=qs.filter(q=>exHist[q.id]),ok=seen.filter(q=>exHist[q.id].ok);
+  const acc=seen.length?ok.length/seen.length:null;
+  const priority=WT[d]*(acc==null?0.65:(1-acc)+(seen.length<5?0.15:0));
+  return {d,tot:qs.length,seen:seen.length,ok:ok.length,acc,priority};
+ });
+ const totalSeen=rows.reduce((a,r)=>a+r.seen,0);
+ const wSum=rows.reduce((a,r)=>a+(r.acc!=null?WT[r.d]:0),0);
+ const wScore=wSum?Math.round(rows.reduce((a,r)=>a+(r.acc!=null?WT[r.d]*r.acc:0),0)/wSum*100):null;
+ const weakest=[...rows].sort((a,b)=>b.priority-a.priority)[0];
+ return `<div class="exready">
+<div class="exready-h"><b>ISC2 exam-weighted readiness${totalSeen>=12&&wScore!=null?` · ${wScore}% est.`:''}</b><small>${totalSeen<12?'Answer 12+ questions across domains to estimate weighted readiness':'Weighted by official exam proportions (D3 & D5 = 19% each)'}</small></div>
+<div class="exbk">${rows.map(r=>`<span class="k">D${r.d} (${WT[r.d]}%)</span><div class="bar"><i style="width:${r.acc!=null?r.acc*100:0}%"></i></div><span class="v">${r.seen?Math.round(r.acc*100)+'%':'—'} <small style="color:var(--mut)">(${r.ok}/${r.seen})</small></span>`).join('')}</div>
+<div class="exrow"><button class="chip" data-drill="${weakest.d}">Priority drill: Domain ${weakest.d} (${WT[weakest.d]}% weight)</button><a href="guide.html#isc2-exam-craft" style="font-size:14px;color:#c9b6ff">How ISC2 writes exams &amp; test craft →</a></div>
+</div>`;
+}
 function exSetup(){
- const P=exPool(),tot=EX.length,right=EX.filter(q=>exHist[q.id]?.ok).length,pr=exCfg.type==='practice';
+ const P=exPool(),tot=EX.length,right=EX.filter(q=>exHist[q.id]?.ok).length,pr=exCfg.type==='practice',xdCnt=EX.filter(q=>q.xd).length;
  const st=l=>{const a=EX.filter(q=>q.l===l);return `<div><b>${a.filter(q=>exHist[q.id]?.ok).length}<small style="font-size:15px;color:var(--mut)"> / ${a.length}</small></b><span>${LV[l]} questions right</span></div>`};
  const n=pr?(exCfg.n?Math.min(exCfg.n,P.length):P.length):exCfg.mn;
  const chip=(attr,v,on,label)=>`<button class="chip" data-${attr}="${v}" aria-pressed="${on}">${label}</button>`;
  return `<div class="exc">
 <h2>Exam prep</h2>
-<p class="exsub">${tot} multiple-choice questions: one for each item in the exam outline plus ${EX.filter(q=>!edn(q)).length} on the ISC2 Code of Ethics and Code of Professional Conduct, written at three cognitive levels: <b>knowledge</b> (recall a fact or definition), <b>application</b> (use a concept in a scenario) and <b>analysis</b> (weigh several details to diagnose, compare or prioritize).</p>
+<p class="exsub">${tot} ISC2-style multiple-choice questions across all 197 outline subtopics (including ${xdCnt} cross-domain scenarios and ${EX.filter(q=>!edn(q)).length} on ISC2 ethics), structured around <b>knowledge</b>, <b>application</b>, and <b>analysis</b> levels with unseen-first prioritization.</p>
 <div class="exstats"><div><b>${right}<small style="font-size:15px;color:var(--mut)"> / ${tot}</small></b><span>right on the last try</span></div>${st('K')}${st('A')}${st('N')}</div>
+${exReadinessHTML()}
 <div class="exrow"><span class="exl">Session</span><div class="seg" role="group" aria-label="Session type"><button data-ty="practice" aria-pressed="${pr}">Practice</button><button data-ty="mock" aria-pressed="${!pr}">Mock exam</button></div></div>
 ${pr?`<div class="exrow"><span class="exl">Levels</span><div class="chips" role="group" aria-label="Cognitive levels">${['K','A','N'].map(l=>chip('lv',l,exCfg.lv.includes(l),LV[l])).join('')}</div></div>
 <div class="exrow"><span class="exl">Include</span><div class="chips" role="group" aria-label="Which questions">${chip('pool','all',exCfg.pool==='all','All questions')}${chip('pool','new',exCfg.pool==='new','Not yet right')}${chip('pool','miss',exCfg.pool==='miss','Missed last time')}</div></div>
-<div class="exrow"><span class="exl">Ethics</span><div class="chips" role="group" aria-label="Ethics questions">${chip('eth',1,!!exCfg.eth,'ISC2 ethics questions')}</div></div>
+<div class="exrow"><span class="exl">Focus</span><div class="chips" role="group" aria-label="Question focus">${chip('eth',1,!!exCfg.eth,'ISC2 ethics')}${chip('xd',1,!!exCfg.xd,'Cross-domain only')}</div></div>
 <div class="exrow"><span class="exl">Length</span><div class="chips" role="group" aria-label="Number of questions">${[10,25,50,0].map(v=>chip('n',v,exCfg.n===v,v?v:'All')).join('')}</div></div>
-<p class="exnote">Domains follow the domain buttons above. ${P.length} question${P.length===1?'':'s'} match. After each answer you see the correct choice, why the others are wrong, and where to study it in the guide and the official reading.</p>`
+<p class="exnote">Domains follow the domain buttons above (${P.length} question${P.length===1?'':'s'} match). Unseen and missed items appear first. Right-click or click ✕ on any option to strike out distractors; after answering you see why every option succeeds or fails, an ISC2 mindset tip, and direct links to the study guide.</p>`
 :`<div class="exrow"><span class="exl">Length</span><div class="chips" role="group" aria-label="Number of questions">${MOCK_LENS.map(v=>chip('mn',v,exCfg.mn===v,v===160?'Full (160)':v)).join('')}</div></div>
-<p class="exnote">${exCfg.mn===160?'160 questions, the length of the real exam,':exCfg.mn+' questions'} in the same proportions as the real exam (Domain 1 10%, 2 17%, 3 19%, 4 18%, 5 19%, 6 17%) with a ${fmtMin(mockMs(exCfg.mn))} clock${exCfg.mn===160?'':', the real exam\'s pace of about 67 seconds a question'}. The clock keeps running if you leave the page; use Pause to stop it, which hides the question until you resume. You can move back and forth and flag questions; answers and explanations come after you submit. The domain buttons above don't apply here, and your percentage is a guide only, since the real exam's scoring may differ.</p>`}
+<div class="exrow"><span class="exl">Format</span><div class="seg" role="group" aria-label="Mock exam navigation"><button data-lin="1" aria-pressed="${!!exCfg.lin}">ISC2 linear (no back)</button><button data-lin="0" aria-pressed="${!exCfg.lin}">Flexible review</button></div></div>
+<p class="exnote">${exCfg.mn===160?'160 questions, the length of the real pilot exam,':exCfg.mn+' questions'} in the real exam's domain proportions (D1 10%, D2 17%, D3 19%, D4 18%, D5 19%, D6 17%) with a ${fmtMin(mockMs(exCfg.mn))} clock (~67.5 sec/question) and live pacing coach. ${exCfg.lin?'<b>Authentic ISC2 linear mode:</b> just like the Pearson PPC pilot exam, you cannot skip an item or go back once you advance.':'<b>Flexible review mode:</b> lets you move back and forth and flag items for practice review.'} Unseen questions are drawn first so consecutive mock exams stay fresh.</p>`}
 <button class="exgo" id="exStart" ${n?'':'disabled'}>${n?`Start ${n} question${n===1?'':'s'}`:'No questions match'}</button>
 </div>`;
 }
 function exQ(){
  if(exS.pz){const N=exS.ids.length,done=exS.ans.filter(x=>x!=null).length;
   return `<div class="exbar"><span>Question ${exS.i+1} of ${N}</span><span id="exTime" class="extime" role="timer"></span><span class="expz">Paused</span></div>
-<div class="excard expause"><p class="exstem" id="exStem" tabindex="-1">Exam paused</p><p class="exnote">The clock is stopped and the question is hidden. ${done} of ${N} answered${exS.flag.some(Boolean)?`, ${exS.flag.filter(Boolean).length} flagged`:''}. Your progress is saved, so you can close the page and come back.</p><button class="exgo" data-act="resume">Resume exam</button></div>`}
- const i=exS.i,q=exById[exS.ids[i]],N=exS.ids.length,a=exS.ans[i],pr=exS.type==='practice',shown=pr&&a!=null,d=edn(q);
+<div class="excard expause"><p class="exstem" id="exStem" tabindex="-1">Exam paused</p><p class="exnote">The clock is stopped and the question is hidden. ${done} of ${N} answered${!exS.lin&&exS.flag.some(Boolean)?`, ${exS.flag.filter(Boolean).length} flagged`:''}. Your progress is saved, so you can close the page and come back.</p><button class="exgo" data-act="resume">Resume exam</button></div>`}
+ const i=exS.i,q=exById[exS.ids[i]],N=exS.ids.length,a=exS.ans[i],pr=exS.type==='practice',lin=!!exS.lin,shown=pr&&a!=null,d=edn(q),elims=exElimRow(i);
  const opts=exS.ord[i].map((oi,k)=>{let cl='',mk='ABCD'[k];
-  if(shown){if(oi===0){cl='ok';mk='✓'}else if(k===a){cl='bad';mk='✗'}else cl='dim'}else if(k===a)cl='sel';
-  return `<button class="qo exo ${cl}" data-k="${k}" ${shown?'disabled':''} aria-pressed="${k===a}"><span class="qk" aria-hidden="true">${mk}</span><span>${esc(q.o[oi])}</span></button>`}).join('');
+  if(shown){if(oi===0){cl='ok';mk='✓'}else if(k===a){cl='bad';mk='✗'}else cl='dim'}else if(k===a)cl='sel';else if(elims[k])cl='elim';
+  return `<div class="exo-wrap"><button class="qo exo ${cl}" data-k="${k}" ${shown?'disabled':''} aria-pressed="${k===a}"><span class="qk" aria-hidden="true">${mk}</span><span>${esc(q.o[oi])}</span></button><button class="elim-btn" data-elim="${k}" ${shown?'disabled':''} aria-pressed="${!!elims[k]}" title="Strike out choice ${'ABCD'[k]} (or right-click choice)" aria-label="Strike out choice ${'ABCD'[k]}">✕</button></div>`}).join('');
  const done=exS.ans.filter(x=>x!=null).length,right=exS.ids.filter((_,j)=>exOK(j)).length,last=i===N-1;
- let h=`<div class="exbar"><span>Question ${i+1} of ${N}</span><span class="extag" style="--dc:${EXC(d)}">${dLabel(d)} · ${esc(q.b)}</span><span class="exlv">${LV[q.l]}</span>${pr?`<span>${right} of ${done} right</span>`:`<span id="exTime" class="extime" role="timer"></span>`}<span class="exbtns">${pr?'':'<button class="exend" data-act="pause">Pause</button>'}<button class="exend" data-act="end">${pr?'End session':'Submit exam'}</button></span></div>
-<div class="excard" style="--dc:${EXC(d)}"><div class="meta"><b>${esc(q.b+' '+shortSec(q.t))}</b></div><p class="exstem" id="exStem" tabindex="-1">${esc(q.s)}</p></div>
+ let h=`<div class="exbar"><span>Question ${i+1} of ${N}</span><span class="extag" style="--dc:${EXC(d)}">${dLabel(d)}${pr?' · '+esc(q.b):''}</span>${pr?`<span class="exlv">${LV[q.l]}</span>`:''}${pr&&q.xd?'<span class="exxd">Cross-domain</span>':''}${pr?`<span>${right} of ${done} right</span>`:`<span id="exTime" class="extime" role="timer"></span><span id="exPace" class="expace"></span>`}<span class="exbtns">${pr?'':'<button class="exend" data-act="pause">Pause</button>'}<button class="exend" data-act="end">${pr?'End session':'Submit exam'}</button></span></div>
+<div class="excard" style="--dc:${EXC(d)}"><div class="meta"><b>${pr?esc(q.b+' '+shortSec(q.t)):(lin?'ISC2 linear mock · no backtracking':'Timed mock exam')}</b></div><p class="exstem" id="exStem" tabindex="-1">${esc(q.s)}</p></div>
 <div class="exopts" role="group" aria-label="Answer choices">${opts}</div>`;
- if(shown){const ok=exOK(i);h+=`<div class="exwhy ${ok?'ok':'bad'}" aria-live="polite"><b>${ok?'Correct.':'Not quite. The answer is “'+esc(q.o[0])+'”.'}</b><p>${esc(q.r)}</p>${exStudy(q)}</div>`}
+ if(shown){const ok=exOK(i);h+=`<div class="exwhy ${ok?'ok':'bad'}" aria-live="polite"><b>${ok?'Correct.':'Not quite. The answer is “'+esc(q.o[0])+'”.'}</b><p>${esc(q.r)}</p>${exTipHTML(q)}${exStudy(q)}</div>`}
  if(pr)h+=`<div class="exnav"><button class="main" data-act="next">${a==null?(last?'Skip and see results':'Skip'):(last?'See results':'Next question')}</button></div>`;
- else{const fl=exS.flag.filter(Boolean).length;
+ else if(lin){
+  h+=`<div class="exnav"><button class="main" data-act="${last?'end':'next'}" ${a==null?'disabled':''}>${last?'Lock &amp; submit exam':'Lock answer &amp; next'}</button></div>
+<p class="exnote">ISC2 linear mode: pick an answer to advance (no skipping or returning). Click ✕ or right-click any option to strike out distractors.</p>`;
+ }else{const fl=exS.flag.filter(Boolean).length;
   h+=`<div class="exnav"><button data-act="prev" ${i?'':'disabled'}>Previous</button><button data-act="flag" aria-pressed="${!!exS.flag[i]}">${exS.flag[i]?'Flagged':'Flag for review'}</button><button class="main" data-act="${last?'end':'next'}">${last?'Review and submit':'Next'}</button></div>
 <details class="exmap"${exS.mapOpen?' open':''}><summary>All questions · ${done} of ${N} answered${fl?` · ${fl} flagged`:''}</summary><div class="exgrid">${exS.ids.map((_,j)=>`<button data-go="${j}" class="${exS.ans[j]!=null?'a':''} ${exS.flag[j]?'f':''} ${j===i?'c':''}" aria-label="Question ${j+1}${exS.ans[j]!=null?', answered':''}${exS.flag[j]?', flagged':''}"${j===i?' aria-current="true"':''}>${j+1}</button>`).join('')}</div></details>`}
  return h;
@@ -675,15 +755,16 @@ function exQ(){
 function exRes(){
  const N=exS.ids.length,R=exS.ids.map((id,i)=>({q:exById[id],a:exS.ans[i],ok:exOK(i),i,o:exS.ord[i]}));
  const right=R.filter(r=>r.ok).length,skip=R.filter(r=>r.a==null).length,miss=R.filter(r=>!r.ok);
- const row=(label,a)=>{const r=a.filter(x=>x.ok).length;return `<span class="k">${label}</span><div class="bar"><i style="width:${a.length?r/a.length*100:0}%"></i></div><span class="v">${r}/${a.length}</span>`};
+ const row=(label,a)=>{const r=a.filter(x=>x.ok).length;return `<span class="k">${label}</span><div class="bar"><i style="width:${a.length?r/a.length*100:0}%"></i></div><span class="v">${r}/${a.length} (${a.length?Math.round(r/a.length*100):0}%)</span>`};
  const ds=[1,2,3,4,5,6,0].filter(d=>R.some(r=>edn(r.q)===d)),ls=['K','A','N'].filter(l=>R.some(r=>r.q.l===l));
- const mins=exS.t1?Math.round((exS.t1-exS.t0-(exS.pt||0))/60000):0;
+ const xdR=R.filter(r=>r.q.xd);
+ const elMs=exS.t1?Math.max(1000,exS.t1-exS.t0-(exS.pt||0)):0,mins=Math.round(elMs/60000),avgSec=N?Math.round(elMs/1000/N):0;
  const list=(exRevAll?R:miss).map(r=>{const q=r.q,mk=r.ok?['ok','✓','right']:r.a==null?['sk','–','skipped']:['bad','✗','wrong'];
-  return `<details><summary><span class="m ${mk[0]}" aria-label="${mk[2]}">${mk[1]}</span><span class="s">${r.i+1}. ${esc(q.s)}</span><small>${esc(q.b)} · ${LV[q.l]}</small></summary><div class="exrv"><p>${esc(q.s)}</p><ul>${r.o.map((oi,k)=>{const c=oi===0?'ok':(k===r.a?'bad':'');return `<li class="${c}">${esc(q.o[oi])}${oi===0?'<i>Correct answer</i>':''}${k===r.a&&oi!==0?'<i>Your answer</i>':''}${k===r.a&&oi===0?'<i>You chose this</i>':''}</li>`}).join('')}</ul><p class="why">${esc(q.r)}</p>${exStudy(q)}</div></details>`}).join('');
+  return `<details><summary><span class="m ${mk[0]}" aria-label="${mk[2]}">${mk[1]}</span><span class="s">${r.i+1}. ${esc(q.s)}</span><small>${esc(q.b)} · ${LV[q.l]}${q.xd?' · Cross-domain':''}</small></summary><div class="exrv"><p>${esc(q.s)}</p><ul>${r.o.map((oi,k)=>{const c=oi===0?'ok':(k===r.a?'bad':'');return `<li class="${c}">${esc(q.o[oi])}${oi===0?'<i>Correct answer</i>':''}${k===r.a&&oi!==0?'<i>Your answer</i>':''}${k===r.a&&oi===0?'<i>You chose this</i>':''}</li>`}).join('')}</ul><p class="why">${esc(q.r)}</p>${exTipHTML(q)}${exStudy(q)}</div></details>`}).join('');
  return `<div class="exc">
-<div class="exhead"><span class="exscore">${N?Math.round(right/N*100):0}%</span><span>${right} of ${N} right${skip?` · ${skip} skipped`:''}${exS.type==='mock'?` · ${mins} min`:''}</span></div>
+<div class="exhead"><span class="exscore">${N?Math.round(right/N*100):0}%</span><span>${right} of ${N} right${skip?` · ${skip} skipped`:''}${exS.type==='mock'?` · ${mins} min (${avgSec}s/q vs 67s target)`:''}</span></div>
 <h3 class="exh3">By domain</h3><div class="exbk">${ds.map(d=>row(dLabel(d),R.filter(r=>edn(r.q)===d))).join('')}</div>
-<h3 class="exh3">By cognitive level</h3><div class="exbk">${ls.map(l=>row(LV[l],R.filter(r=>r.q.l===l))).join('')}</div>
+<h3 class="exh3">By cognitive level</h3><div class="exbk">${ls.map(l=>row(LV[l],R.filter(r=>r.q.l===l))).join('')}${xdR.length?row('Cross-domain',xdR):''}</div>
 <div class="exrow">${miss.length?`<button class="exgo" data-act="retry">Retry the ${miss.length} missed</button>`:''}<button class="exgo alt" data-act="new">New session</button></div>
 </div>
 <div class="exc"><div class="exrow" style="justify-content:space-between"><h3 class="exh3">Review</h3><div class="chips" role="group" aria-label="Review filter"><button class="chip" data-rev="miss" aria-pressed="${!exRevAll}">Missed (${miss.length})</button><button class="chip" data-rev="all" aria-pressed="${exRevAll}">All (${N})</button></div></div>
@@ -698,26 +779,34 @@ function exRender(top){
  if(exS&&!exS.done&&exS.type==='mock'){exTime();exTick=setInterval(exTime,1000)}
  if(top){const r=el.getBoundingClientRect();if(r.top<0)el.scrollIntoView({block:'start'});const s=$('exStem');if(s)s.focus({preventScroll:true})}
 }
+$('exam').addEventListener('contextmenu',e=>{
+ const b=e.target.closest('button[data-k]');if(!b||!exS||exS.done||exS.pz)return;
+ e.preventDefault();exToggleElim(+b.dataset.k);
+});
 $('exam').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.elim!=null)return exToggleElim(+D.elim);
  if(D.k!=null)return exPick(+D.k);
  if(D.go!=null)return exGo(+D.go);
+ if(D.drill!=null){const d=+D.drill;const qs=exPrioritize(EX.filter(q=>edn(q)===d)).slice(0,15);return exStart('practice',qs.map(q=>q.id))}
  if(D.ty){exCfg.type=D.ty;exSaveCfg();return exRender()}
+ if(D.lin!=null){exCfg.lin=D.lin==='1';exSaveCfg();return exRender()}
  if(D.lv){const s=new Set(exCfg.lv);s.has(D.lv)?s.delete(D.lv):s.add(D.lv);exCfg.lv=['K','A','N'].filter(l=>s.has(l));exSaveCfg();return exRender()}
  if(D.pool){exCfg.pool=D.pool;exSaveCfg();return exRender()}
  if(D.eth){exCfg.eth=!exCfg.eth;exSaveCfg();return exRender()}
+ if(D.xd){exCfg.xd=!exCfg.xd;exSaveCfg();return exRender()}
  if(D.n!=null){exCfg.n=+D.n;exSaveCfg();return exRender()}
  if(D.mn!=null){exCfg.mn=+D.mn;exSaveCfg();return exRender()}
  if(D.rev){exRevAll=D.rev==='all';return exRender()}
  if(b.id==='exStart')return exStart(exCfg.type);
  const a=D.act;
- if(a==='next'){if(exS.i<exS.ids.length-1)exGo(exS.i+1);else exFinish()}
+ if(a==='next'){if(exS.lin&&exS.ans[exS.i]==null)return;if(exS.i<exS.ids.length-1)exGo(exS.i+1);else exFinish()}
  else if(a==='prev')exGo(exS.i-1);
  else if(a==='pause')exPause(true);
  else if(a==='resume')exPause(false);
- else if(a==='flag'){exS.flag[exS.i]=!exS.flag[exS.i];exSave();exRender()}
+ else if(a==='flag'&&!exS.lin){exS.flag[exS.i]=!exS.flag[exS.i];exSave();exRender()}
  else if(a==='end'){
-  if(exS.type==='mock'){const un=exS.ans.filter(x=>x==null).length,fl=exS.flag.filter(Boolean).length;
+  if(exS.type==='mock'){const un=exS.ans.filter(x=>x==null).length,fl=exS.lin?0:exS.flag.filter(Boolean).length;
    if((un||fl)&&!b.dataset.sure){b.dataset.sure='1';b.textContent=`${un?un+' unanswered':''}${un&&fl?', ':''}${fl?fl+' flagged':''}. Submit anyway?`;return}}
   exFinish()}
  else if(a==='retry'){const ids=exS.ids.filter((_,i)=>!exOK(i));exStart('practice',ids)}
@@ -729,9 +818,9 @@ function exKey(e){
  if(exS.pz){if(e.key==='Enter'&&!e.target.closest('button')){e.preventDefault();exPause(false)}return}
  const k=e.key.toLowerCase(),m={1:0,2:1,3:2,4:3,a:0,b:1,c:2,d:3};
  if(k in m){e.preventDefault();exPick(m[k])}
- else if(e.key==='ArrowRight'||(e.key==='Enter'&&!e.target.closest('button'))){e.preventDefault();if(exS.type==='practice'&&exS.ans[exS.i]==null&&e.key==='Enter')return;if(exS.i<exS.ids.length-1)exGo(exS.i+1);else if(exS.type==='practice')exFinish()}
- else if(e.key==='ArrowLeft'&&exS.type==='mock'){e.preventDefault();exGo(exS.i-1)}
- else if(k==='f'&&exS.type==='mock'){exS.flag[exS.i]=!exS.flag[exS.i];exSave();exRender()}
+ else if(e.key==='ArrowRight'||(e.key==='Enter'&&!e.target.closest('button'))){e.preventDefault();if((exS.type==='practice'&&exS.ans[exS.i]==null&&e.key==='Enter')||(exS.lin&&exS.ans[exS.i]==null))return;if(exS.i<exS.ids.length-1)exGo(exS.i+1);else if(exS.type==='practice'||exS.lin)exFinish()}
+ else if(e.key==='ArrowLeft'&&exS.type==='mock'&&!exS.lin){e.preventDefault();exGo(exS.i-1)}
+ else if(k==='f'&&exS.type==='mock'&&!exS.lin){exS.flag[exS.i]=!exS.flag[exS.i];exSave();exRender()}
 }
 
 async function connect(){

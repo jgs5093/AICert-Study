@@ -4,13 +4,16 @@ A free, unofficial study kit for the ISC2 AI Security pilot exam. It runs in any
 
 **What's inside**
 
-- **Practice** (`index.html`): 996 flash cards across the six exam domains, with four modes:
+- **Practice** (`index.html`): 1,056 flash cards across all six exam domains plus ISC2 ethics and exam craft, with four modes:
   - **Browse**: an index of every card, searchable, with flip and mark-as-known.
   - **Random**: shuffled cards, with a toggle for unknown cards only.
-  - **Quiz**: see the definition and pick the term from four choices.
-  - **Exam prep**: 202 multiple-choice questions at knowledge, application and analysis levels, one per item in the exam outline plus five on the ISC2 ethics codes. It has practice sessions of 10, 25 or 50 questions, with explanations and links to the study guide. It also has timed mock exams of 10, 25, 50 or 160 questions in the real exam's domain proportions, with pause.
-- **Study guide** (`guide.html`): a section for every outline item, with an explanation, a "Going deeper" Q&A, key terms, links to learn more, practice questions with answers, and the official reading for each group of items.
-- **References** (`references.html`): ISC2's 22 suggested references with what each covers, plus every link cited in the guide.
+  - **Quiz**: bidirectional active recall—match definitions to terms OR toggle **Ask term → pick definition**.
+  - **Exam prep**: 354 ISC2-style multiple-choice questions across all 197 outline subtopics (including 93 cross-domain synthesis scenarios and 10 ISC2 ethics items) at knowledge, application and analysis levels, with unseen-first prioritization. Includes:
+    - **Practice sessions** (10, 25, 50 or all) with cognitive-level, missed-only, ethics, and cross-domain filters, Pearson-style **answer eliminator** (right-click or `✕`), **ISC2 mindset tips**, full distractor rationales, and study-guide deep links.
+    - **Timed mock exams** (10, 25, 50 or full 160 questions) in the exact exam domain proportions (10% / 17% / 19% / 18% / 19% / 17%) with **authentic ISC2 linear mode (no skipping or backtracking)** as default (plus an optional Flexible Review mode), a live **pacing coach** against the 67.5-second/question budget, and pause.
+    - **ISC2 exam-weighted readiness dashboard** with one-click priority drills targeting your highest-impact weak domain.
+- **Study guide** (`guide.html`): covers every outline subtopic plus a dedicated **How ISC2 develops exams & test-taking craft** playbook (JTA, Bloom's taxonomy verbs, psychometric standard setting, qualifier decoding, distractor traps, linear pacing) and **Cross-domain quick-reference matrices** (frameworks, attacks/controls/IR, and privacy/crypto comparisons).
+- **References** (`references.html`): ISC2's 22 suggested references, ISC2 exam-development resources, 2026 agentic AI standards, and every primary link cited in the guide.
 - **Printable flash cards** (`downloads/AI_Security_Flash_Cards.pdf`).
 
 ## Use it
