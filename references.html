@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References · AI Security Exam Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--line:#3b2a44;--ink:#fff;--mut:#c9b8d6;--rose:#ff8fa3;--dusk:#8f7aa8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:#c9b6ff}
+a:hover{color:#fff}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;line-height:1.2;text-wrap:balance}
+h1{font-weight:300;font-size:clamp(30px,4.5vw,44px);letter-spacing:-.02em;margin:.2em 0 .4em}
+h2{font-weight:500;font-size:28px;margin:2.2em 0 .5em;padding-top:.6em;border-top:1px solid var(--line)}
+h3{font-weight:600;font-size:21px;margin:1.8em 0 .4em}
+h4{font-weight:600;font-size:18px;margin:2em 0 .4em;color:#ffe3e9}
+p,li{text-wrap:pretty}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg2);font-weight:600}
+details{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:1em 0}
+summary{cursor:pointer;font-weight:600;color:var(--rose)}
+code{background:var(--bg2);padding:1px 5px;border-radius:4px}
+
+nav.site{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:10px max(4vw,16px);border-bottom:1px solid var(--line);font-size:14px}
+nav.site .brand{color:var(--ink);font-weight:600;text-decoration:none;letter-spacing:.01em}
+nav.site .links{display:flex;flex-wrap:wrap;gap:4px 16px}
+nav.site .links a{color:var(--mut);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav.site .links a:hover{color:var(--ink)}
+nav.site .links a[aria-current]{color:var(--ink);border-bottom-color:var(--rose)}
+.disc{color:var(--mut);font-size:13px;padding:18px max(4vw,16px) 28px;border-top:1px solid var(--line);margin-top:40px;text-wrap:pretty}
+.disc a{color:var(--mut)}
+main{max-width:1100px;margin:0 auto;padding:10px max(4vw,16px) 30px}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Site">
+<a class="brand" href="index.html">AI Security Exam Prep</a>
+<span class="links"><a href="index.html">Practice</a><a href="guide.html">Study guide</a><a href="references.html" aria-current=page>References</a><a href="downloads/AI_Security_Flash_Cards.pdf">Printable cards</a></span>
+</nav>
+<main><h1>References</h1>
+<p>List compiled December 25, 2026.</p>
+<p>ISC2 lists 22 suggested references for the AI Security pilot exam: 20 books and reports plus its Code of Ethics and Code of Professional Conduct. ISC2 says the list is not all-inclusive and that other references covering the outline are acceptable. Each group of subsections in the study guide now opens with an <strong>Official reading</strong> line pointing to the most relevant chapters. Those chapter pointers are this guide’s mapping from each book’s published table of contents, not an ISC2 mapping.</p>
+<h2>Where to start</h2>
+<ul>
+<li><strong>AI-specific attacks and defenses:</strong> <em>Adversarial AI Attacks, Mitigations, and Defense Strategies</em>, <em>AI-Native LLM Security</em> and <em>The Developer’s Playbook for Large Language Model Security</em> cover most of Domains 1, 3, 4 and 6.</li>
+<li><strong>Governance, risk and responsible AI:</strong> <em>AI Strategy and Security</em> and <em>Principles of AI Governance and Model Risk Management</em> cover most of Domain 2 and the governance parts of Domain 3.</li>
+<li><strong>Data and privacy:</strong> <em>Privacy and Security for Large Language Models</em> and <em>Building an Anonymization Pipeline</em> cover Domain 3 privacy topics.</li>
+<li><strong>Supply chain:</strong> <em>Software Supply Chain Security</em> covers SBOMs, suppliers and provenance across Domains 2, 3 and 6.</li>
+<li><strong>Operations and response:</strong> <em>Defensive Security Handbook, 2nd Ed.</em> covers the classic security operations behind Domain 5.</li>
+<li><strong>Ethics:</strong> read both ISC2 codes; the study guide’s <a href="guide.html#ethics">ethics section</a> summarizes them.</li>
+</ul>
+<h2>The reference list</h2>
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Authors, publisher, date</th>
+<th>What it covers</th>
+<th>Most useful for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/adversarial-ai-attacks/9781835087985/" target="_blank" rel="noopener">Adversarial AI Attacks, Mitigations, and Defense Strategies</a></td>
+<td>John Sotiropoulos; Packt; Jul 2024</td>
+<td>Poisoning, trojans, supply chain attacks, evasion, model and data theft, privacy-preserving AI, GenAI and LLM attacks, secure by design, MLSecOps, maturing AI security (19 chapters)</td>
+<td>Domains 1, 3, 4, 6</td>
+</tr>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/ai-native-llm-security/9781836203759/" target="_blank" rel="noopener">AI-Native LLM Security</a></td>
+<td>Vaibhav Malik, Ken Huang, Ads Dawson; Packt; Dec 2025</td>
+<td>LLM fundamentals, trust boundaries, the OWASP Top 10 for LLM Applications in depth, secure LLM design, secure LLMOps, monitoring and incident response; appendices on the 2025 OWASP list and OWASP AIVSS agentic risks</td>
+<td>Domains 1, 4, 5, 6</td>
+</tr>
+<tr>
+<td><a href="https://oreilly.com/library/view/the-developers-playbook/9781098162191" target="_blank" rel="noopener">The Developer’s Playbook for Large Language Model Security</a></td>
+<td>Steve Wilson; O’Reilly; Sep 2024</td>
+<td>OWASP Top 10 for LLMs, trust boundaries, prompt injection, sensitive data disclosure, hallucination, output trust, denial of service and cost abuse, supply chain, DevSecOps and red teaming, the RAISE framework</td>
+<td>Domains 1, 4, 6</td>
+</tr>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/-/9798868817335/" target="_blank" rel="noopener">AI Strategy and Security</a></td>
+<td>Donnie W. Wendt; Apress; Sep 2025</td>
+<td>AI strategy, readiness and algorithmic impact assessments, team roles (Chief AI Officer), securing AI and agents, governance and risk, responsible AI, regulations and frameworks, operations, decommissioning, shadow AI</td>
+<td>Domains 2, 3, 5</td>
+</tr>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/principles-of-ai/9798868809835/" target="_blank" rel="noopener">Principles of AI Governance and Model Risk Management</a></td>
+<td>James Sayles; Apress; Dec 2024</td>
+<td>Governance frameworks and oversight models, compliance, policy management, privacy, human oversight, environmental impact, crisis response, capacity building, IP, auditing, model inventory (23 chapters)</td>
+<td>Domains 2, 3</td>
+</tr>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/-/9781394392995/" target="_blank" rel="noopener">AI Trust, Risk, and Security Management</a></td>
+<td>R. Karthick Manoj, S. Senthilnathan, S. Arunmozhi Selvi, T. Ananth Kumar, S. Balamurugan; Wiley-Scrivener; Feb 2026</td>
+<td>The AI TRiSM concept: transparency and comprehensibility, privacy-preserving and secure AI, model cards, bias audits and zero trust in the AI lifecycle</td>
+<td>Domains 2, 3</td>
+</tr>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/~/9781098160838/" target="_blank" rel="noopener">Privacy and Security for Large Language Models</a></td>
+<td>Baihan Lin; O’Reilly; Jan 2026</td>
+<td>Evaluating LLM privacy risk, differential privacy, federated learning, homomorphic encryption, secure deployment layers, adversarial attacks and defenses, ethics and legal context</td>
+<td>Domains 2, 3</td>
+</tr>
+<tr>
+<td><a href="https://oreilly.com/library/view/building-an-anonymization/9781492053422" target="_blank" rel="noopener">Building an Anonymization Pipeline</a></td>
+<td>Luk Arbuckle, Khaled El Emam; O’Reilly; Apr 2020</td>
+<td>The identifiability spectrum, a risk-management framework, identified versus pseudonymized versus anonymized data, safe use</td>
+<td>Domains 1, 3</td>
+</tr>
+<tr>
+<td><a href="https://oreilly.com/library/view/~/9781098133696" target="_blank" rel="noopener">Software Supply Chain Security</a></td>
+<td>Cassie Crossley; O’Reilly; Feb 2024</td>
+<td>Supply chain frameworks, secure development lifecycle, build and deployment management, DevSecOps, IP and data, software transparency (SBOMs), suppliers</td>
+<td>Domains 2, 3, 4, 6</td>
+</tr>
+<tr>
+<td><a href="https://ciscopress.com/store/beyond-the-algorithm-ai-security-privacy-and-ethics-9780138268459" target="_blank" rel="noopener">Beyond the Algorithm: AI, Security, Privacy, and Ethics</a></td>
+<td>Omar Santos, Petar Radanliev; Addison-Wesley; Jan 2024</td>
+<td>AI history and fundamentals, GenAI and LLMs, AI security cornerstones, hacking AI systems, infrastructure security, privacy and ethics, legal and regulatory compliance</td>
+<td>Domains 1, 2</td>
+</tr>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/-/9781501520556/" target="_blank" rel="noopener">Combating Cyberattacks Targeting the AI Ecosystem</a></td>
+<td>Aditya Sood; Mercury Learning; Nov 2024</td>
+<td>AI threat landscape and attack vectors, real-world case studies, security assessment of LLMs, GenAI apps and AI infrastructure, defenses</td>
+<td>Domains 1, 5, 6</td>
+</tr>
+<tr>
+<td><a href="https://oreilly.com/library/view/the-machine-learning/9781805122500" target="_blank" rel="noopener">The Machine Learning Solutions Architect Handbook, 2nd Ed.</a></td>
+<td>David Ping; Packt; Apr 2024</td>
+<td>ML lifecycle, algorithms, data management, ML platforms and MLOps, AI risk management, bias, explainability, privacy and adversarial attacks, GenAI lifecycle and RAG</td>
+<td>Domains 1, 2, 3</td>
+</tr>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/-/9781806114474/" target="_blank" rel="noopener">Agentic AI for Offensive Cybersecurity</a></td>
+<td>Orhan Yildirim; Packt; Feb 2026</td>
+<td>Agent concepts and frameworks, agentic attack surface management and penetration testing with n8n and MCP, reporting, threat intelligence agents, scaling and ethics</td>
+<td>Domains 1, 4, 6</td>
+</tr>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/-/9781098107338/" target="_blank" rel="noopener">Is Building Secure ML Possible?</a></td>
+<td>Catherine Nelson; O’Reilly; Oct 2021</td>
+<td>A 24-page report: known ML risks (adversarial data, model theft, inversion, membership inference) and mitigations</td>
+<td>Domains 1, 3, 6</td>
+</tr>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/defensive-security-handbook/9781098127237/" target="_blank" rel="noopener">Defensive Security Handbook, 2nd Ed.</a></td>
+<td>Lee Brotherston, Amanda Berlin, William F. Reyor; O’Reilly; Jun 2024</td>
+<td>Security programs, asset management, policies and standards, incident response, disaster recovery, physical security, authentication, segmentation, vulnerability management, purple teaming, logging and monitoring</td>
+<td>Domains 4, 5</td>
+</tr>
+<tr>
+<td><a href="https://oreilly.com/library/view/security-architecture-for/9781098157760" target="_blank" rel="noopener">Security Architecture for Hybrid Cloud</a></td>
+<td>Mark Buckwell, Stefaan Van daele, Carsten Horst; O’Reilly; Jul 2024</td>
+<td>Security solution architecture: context, requirements, application and infrastructure security, shared responsibilities, patterns and decisions, secure development, security operations</td>
+<td>Domains 2, 4</td>
+</tr>
+<tr>
+<td><a href="https://www.routledge.com/Core-Software-Security-Security-at-the-Source/Ransome-Misra/p/book/9781032027418" target="_blank" rel="noopener">Core Software Security</a></td>
+<td>James Ransome, Anmol Misra; Auerbach; Oct 2018</td>
+<td>The security development lifecycle (SDL) phase by phase: threat modeling, design and code review, testing, metrics, governance</td>
+<td>Domains 4, 6</td>
+</tr>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/-/9781284199925/" target="_blank" rel="noopener">Security Policies and Implementation Issues, 3rd Ed.</a></td>
+<td>Robert Johnson, Chuck Easttom; Jones &amp; Bartlett; Oct 2020</td>
+<td>Policy frameworks, user and infrastructure policies, data classification and handling, risk management and incident response team policies</td>
+<td>Domains 2, 3, 5</td>
+</tr>
+<tr>
+<td><a href="https://www.oreilly.com/library/view/-/9781788624480" target="_blank" rel="noopener">Advanced Infrastructure Penetration Testing</a></td>
+<td>Chiheb Chebbi; Packt; Feb 2018</td>
+<td>Penetration testing methodology, Linux, network, database and Active Directory exploitation, Docker and CI/CD, post-exploitation, IoT</td>
+<td>Domains 4, 6</td>
+</tr>
+<tr>
+<td><a href="https://subscription.packtpub.com/book/security/9781788836296/pref/preflvl1sec01/preface" target="_blank" rel="noopener">Hands-On Cybersecurity for Finance</a></td>
+<td>Erdal Ozkaya, Milad Aslaner; Packt; Jan 2019</td>
+<td>Financial-sector threat landscape, attackers, phishing and malware, threat and vulnerability management, AI and cybersecurity</td>
+<td>Domain 1 (industry use cases)</td>
+</tr>
+<tr>
+<td><a href="https://www.isc2.org/ethics" target="_blank" rel="noopener">ISC2 Code of Ethics</a></td>
+<td>ISC2</td>
+<td>The preamble and four mandatory canons, and the ethics complaint procedure</td>
+<td>All domains</td>
+</tr>
+<tr>
+<td><a href="https://www.isc2.org/about/Code-of-Professional-Conduct" target="_blank" rel="noopener">ISC2 Code of Professional Conduct</a></td>
+<td>ISC2; launched Feb 2026</td>
+<td>Practical commitments on integrity, confidentiality, compliance, public safety, securing emerging technologies such as AI, accountability, competence and reporting concerns</td>
+<td>All domains</td>
+</tr>
+</tbody>
+</table>
+<h2>Further reading cited in the study guide</h2>
+<p>Every "Learn more" link in the study guide, without duplicates, grouped by domain.</p><details><summary>Professional ethics (3 links)</summary>
+<ul>
+<li><a href="https://www.isc2.org/ethics" target="_blank" rel="noopener">ISC2 Code of Ethics</a></li>
+<li><a href="https://www.isc2.org/about/Code-of-Professional-Conduct" target="_blank" rel="noopener">ISC2 Code of Professional Conduct</a></li>
+<li><a href="https://www.isc2.org/Insights/2026/02/ISC2-Launches-Code-of-Professional-Conduct" target="_blank" rel="noopener">ISC2 launches the Code of Professional Conduct</a></li>
+</ul>
+</details>
+<details><summary>Domain 1: Artificial Intelligence (AI) Concepts and Security Fundamentals (80 links)</summary>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/History_of_artificial_intelligence" target="_blank" rel="noopener">History of artificial intelligence (Wikipedia)</a></li>
+<li><a href="https://hai.stanford.edu/ai-index" target="_blank" rel="noopener">Stanford AI Index report</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Google Machine Learning Crash Course</a></li>
+<li><a href="https://developers.google.com/machine-learning/intro-to-ml/what-is-ml" target="_blank" rel="noopener">Google ML Crash Course: supervised vs unsupervised</a></li>
+<li><a href="https://spinningup.openai.com/" target="_blank" rel="noopener">OpenAI Spinning Up in Deep RL</a></li>
+<li><a href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener">3Blue1Brown: Neural networks series</a></li>
+<li><a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener">Deep Learning book (Goodfellow, Bengio, Courville)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Evolutionary_computation" target="_blank" rel="noopener">Evolutionary computation (Wikipedia)</a></li>
+<li><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">The Illustrated Transformer (Jay Alammar)</a></li>
+<li><a href="https://cs231n.github.io/convolutional-networks/" target="_blank" rel="noopener">Stanford CS231n: Convolutional networks</a></li>
+<li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></li>
+<li><a href="https://blog.trailofbits.com/2024/01/16/leftoverlocals-listening-to-llm-responses-through-leaked-gpu-local-memory/" target="_blank" rel="noopener">LeftoverLocals: GPU memory leakage (Trail of Bits)</a></li>
+<li><a href="https://cloud.google.com/tpu/docs/intro-to-tpu" target="_blank" rel="noopener">Google Cloud: Introduction to TPUs</a></li>
+<li><a href="https://www.nvidia.com/en-us/data-center/solutions/confidential-computing/" target="_blank" rel="noopener">NVIDIA confidential computing</a></li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener">National Institute of Standards and Technology (NIST) AI 600-1: Generative AI Profile</a></li>
+<li><a href="https://huggingface.co/learn/llm-course" target="_blank" rel="noopener">Hugging Face LLM Course</a></li>
+<li><a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Claude prompt engineering guide</a></li>
+<li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP LLM07: System Prompt Leakage</a></li>
+<li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">RAG paper (Lewis et al., 2020)</a></li>
+<li><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA paper (Hu et al.)</a></li>
+<li><a href="https://huggingface.co/docs/peft/index" target="_blank" rel="noopener">Hugging Face PEFT documentation</a></li>
+<li><a href="https://arxiv.org/abs/2310.03693" target="_blank" rel="noopener">Fine-tuning aligned language models compromises safety (Qi et al.)</a></li>
+<li><a href="https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/" target="_blank" rel="noopener">OWASP Agentic AI: Threats and Mitigations</a></li>
+<li><a href="https://a2a-protocol.org/" target="_blank" rel="noopener">Agent2Agent (A2A) protocol</a></li>
+<li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol</a></li>
+<li><a href="https://spacy.io/usage/linguistic-features#named-entities" target="_blank" rel="noopener">spaCy: named entity recognition</a></li>
+<li><a href="https://arxiv.org/abs/2310.06816" target="_blank" rel="noopener">Text embeddings reveal (almost) as much as text (Morris et al.)</a></li>
+<li><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Lost in the Middle (Liu et al.)</a></li>
+<li><a href="https://docs.claude.com/en/docs/build-with-claude/token-counting" target="_blank" rel="noopener">Claude docs: token counting</a></li>
+<li><a href="https://www.pinecone.io/learn/vector-database/" target="_blank" rel="noopener">What is a vector database? (Pinecone)</a></li>
+<li><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">pgvector</a></li>
+<li><a href="https://arxiv.org/abs/2311.05232" target="_blank" rel="noopener">Survey of hallucination in LLMs (Huang et al.)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Concept_drift" target="_blank" rel="noopener">Concept drift (Wikipedia)</a></li>
+<li><a href="https://www.evidentlyai.com/ml-in-production/data-drift" target="_blank" rel="noopener">Evidently AI: What is data drift</a></li>
+<li><a href="https://arxiv.org/abs/2307.09009" target="_blank" rel="noopener">How is ChatGPT's behavior changing over time? (Chen et al.)</a></li>
+<li><a href="https://www.nature.com/articles/s41586-024-07566-y" target="_blank" rel="noopener">AI models collapse when trained on recursively generated data (Nature)</a></li>
+<li><a href="https://arxiv.org/abs/2404.01413" target="_blank" rel="noopener">Is model collapse inevitable? (Gerstgrasser et al.)</a></li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall" target="_blank" rel="noopener">Google ML Crash Course: accuracy, precision, recall</a></li>
+<li><a href="https://crfm.stanford.edu/helm/" target="_blank" rel="noopener">Stanford HELM</a></li>
+<li><a href="https://www.harmbench.org/" target="_blank" rel="noopener">HarmBench</a></li>
+<li><a href="https://artificialintelligenceact.eu/article/14/" target="_blank" rel="noopener">EU AI Act Article 14: Human oversight</a></li>
+<li><a href="https://gdpr-info.eu/art-22-gdpr/" target="_blank" rel="noopener">GDPR Article 22: Automated decision-making</a></li>
+<li><a href="https://arxiv.org/abs/1803.09010" target="_blank" rel="noopener">Datasheets for Datasets (Gebru et al.)</a></li>
+<li><a href="https://www.cisa.gov/resources-tools/resources/ai-data-security-best-practices-securing-data-used-train-operate-ai-systems" target="_blank" rel="noopener">Cybersecurity and Infrastructure Security Agency (CISA): AI Data Security best practices</a></li>
+<li><a href="https://artificialintelligenceact.eu/article/10/" target="_blank" rel="noopener">EU AI Act Article 10: Data and data governance</a></li>
+<li><a href="https://greatexpectations.io/" target="_blank" rel="noopener">Great Expectations (data validation)</a></li>
+<li><a href="https://www.dataprovenance.org/" target="_blank" rel="noopener">Data Provenance Initiative</a></li>
+<li><a href="https://www.w3.org/TR/prov-overview/" target="_blank" rel="noopener">W3C PROV overview</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/188/final" target="_blank" rel="noopener">NIST Special Publication (SP) 800-188: De-Identifying Government Data</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/226/final" target="_blank" rel="noopener">NIST SP 800-226: Differential privacy guidelines</a></li>
+<li><a href="https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html" target="_blank" rel="noopener">U.S. Department of Health and Human Services (HHS): Health Insurance Portability and Accountability Act (HIPAA) de-identification</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/207/final" target="_blank" rel="noopener">NIST SP 800-207: Zero Trust Architecture</a></li>
+<li><a href="https://www.cisa.gov/zero-trust-maturity-model" target="_blank" rel="noopener">CISA Zero Trust Maturity Model</a></li>
+<li><a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener">Indirect prompt injection (Greshake et al.)</a></li>
+<li><a href="https://arxiv.org/abs/1412.6572" target="_blank" rel="noopener">Adversarial examples / fast gradient sign method (FGSM) (Goodfellow et al.)</a></li>
+<li><a href="https://www.anthropic.com/research/many-shot-jailbreaking" target="_blank" rel="noopener">Many-shot jailbreaking (Anthropic)</a></li>
+<li><a href="https://dl.acm.org/doi/10.1145/2810103.2813677" target="_blank" rel="noopener">Model inversion attacks (Fredrikson et al., 2015)</a></li>
+<li><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" target="_blank" rel="noopener">NIST AI 100-2 E2025: Adversarial ML taxonomy</a></li>
+<li><a href="https://arxiv.org/abs/1708.06733" target="_blank" rel="noopener">BadNets (Gu et al.)</a></li>
+<li><a href="https://atlas.mitre.org/" target="_blank" rel="noopener">MITRE ATLAS</a></li>
+<li><a href="https://owaspai.org/" target="_blank" rel="noopener">OWASP AI Exchange</a></li>
+<li><a href="https://github.com/NVIDIA/NeMo-Guardrails" target="_blank" rel="noopener">NVIDIA NeMo Guardrails</a></li>
+<li><a href="https://arxiv.org/abs/2312.06674" target="_blank" rel="noopener">Llama Guard paper</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Prompt Injection Prevention Cheat Sheet</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI RMF</a></li>
+<li><a href="https://oecd.ai/en/ai-principles" target="_blank" rel="noopener">Organisation for Economic Co-operation and Development (OECD) AI Principles</a></li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8312.pdf" target="_blank" rel="noopener">NIST IR 8312: Four Principles of Explainable AI</a></li>
+<li><a href="https://github.com/sigstore/model-transparency" target="_blank" rel="noopener">Open Source Security Foundation (OpenSSF)/Sigstore model signing</a></li>
+<li><a href="https://github.com/protectai/modelscan" target="_blank" rel="noopener">ModelScan (Protect AI)</a></li>
+<li><a href="https://huggingface.co/docs/hub/security-pickle" target="_blank" rel="noopener">Hugging Face: pickle security</a></li>
+<li><a href="https://gvisor.dev/" target="_blank" rel="noopener">gVisor</a></li>
+<li><a href="https://firecracker-microvm.github.io/" target="_blank" rel="noopener">Firecracker microVMs</a></li>
+<li><a href="https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development" target="_blank" rel="noopener">CISA/U.K. National Cyber Security Centre (NCSC): Guidelines for Secure AI System Development</a></li>
+<li><a href="https://arxiv.org/abs/2406.10279" target="_blank" rel="noopener">Package hallucinations study (Spracklen et al.)</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/218/a/final" target="_blank" rel="noopener">NIST SP 800-218A: Secure development for GenAI</a></li>
+<li><a href="https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices" target="_blank" rel="noopener">FDA: AI-enabled medical devices</a></li>
+<li><a href="https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm" target="_blank" rel="noopener">Federal Reserve SR 11-7: Model Risk Management</a></li>
+<li><a href="https://artificialintelligenceact.eu/article/5/" target="_blank" rel="noopener">EU AI Act Article 5: Prohibited practices</a></li>
+<li><a href="https://saif.google/" target="_blank" rel="noopener">Google Secure AI Framework (SAIF)</a></li>
+<li><a href="https://www.first.org/epss/" target="_blank" rel="noopener">FIRST EPSS</a></li>
+</ul>
+</details>
+<details><summary>Domain 2: AI Governance, Ethics, Risk, and Compliance (61 links)</summary>
+<ul>
+<li><a href="https://artificialintelligenceact.eu/" target="_blank" rel="noopener">EU AI Act explorer</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI Risk Management Framework</a></li>
+<li><a href="https://www.iso.org/standard/81230.html" target="_blank" rel="noopener">ISO/IEC 42001</a></li>
+<li><a href="https://gdpr-info.eu/" target="_blank" rel="noopener">GDPR text</a></li>
+<li><a href="https://www.isaca.org/resources/cobit" target="_blank" rel="noopener">ISACA (formerly the Information Systems Audit and Control Association) COBIT</a></li>
+<li><a href="https://airc.nist.gov/airmf-resources/playbook/" target="_blank" rel="noopener">NIST AI RMF Playbook (Govern actions)</a></li>
+<li><a href="https://www.sans.org/information-security-policy/" target="_blank" rel="noopener">SANS (SysAdmin, Audit, Network and Security) Institute security policy templates</a></li>
+<li><a href="https://artificialintelligenceact.eu/article/49/" target="_blank" rel="noopener">EU AI Act Article 49: Registration</a></li>
+<li><a href="https://www.theiia.org/en/content/position-papers/2020/the-iias-three-lines-model-an-update-of-the-three-lines-of-defense/" target="_blank" rel="noopener">Institute of Internal Auditors (IIA) Three Lines Model</a></li>
+<li><a href="https://www.microsoft.com/en-us/ai/principles-and-approach" target="_blank" rel="noopener">Microsoft Responsible AI principles</a></li>
+<li><a href="https://oecd.ai/en/ai-principles" target="_blank" rel="noopener">OECD AI Principles</a></li>
+<li><a href="https://fairlearn.org/" target="_blank" rel="noopener">Fairlearn</a></li>
+<li><a href="https://github.com/Trusted-AI/AIF360" target="_blank" rel="noopener">IBM AI Fairness 360</a></li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf" target="_blank" rel="noopener">NIST SP 1270: Managing bias in AI</a></li>
+<li><a href="https://christophm.github.io/interpretable-ml-book/" target="_blank" rel="noopener">Interpretable Machine Learning (Molnar, free book)</a></li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8312.pdf" target="_blank" rel="noopener">NIST IR 8312: Four Principles of Explainable AI</a></li>
+<li><a href="https://artificialintelligenceact.eu/article/86/" target="_blank" rel="noopener">EU AI Act Article 86: Right to explanation</a></li>
+<li><a href="https://www.iea.org/reports/energy-and-ai" target="_blank" rel="noopener">International Energy Agency (IEA): Energy and AI</a></li>
+<li><a href="https://hai.stanford.edu/ai-index" target="_blank" rel="noopener">Stanford AI Index</a></li>
+<li><a href="https://www.fairinstitute.org/" target="_blank" rel="noopener">FAIR Institute</a></li>
+<li><a href="https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/algorithmic-impact-assessment.html" target="_blank" rel="noopener">Canada's Algorithmic Impact Assessment tool</a></li>
+<li><a href="https://gdpr-info.eu/art-35-gdpr/" target="_blank" rel="noopener">GDPR Article 35: DPIA</a></li>
+<li><a href="https://artificialintelligenceact.eu/article/27/" target="_blank" rel="noopener">EU AI Act Article 27: FRIA</a></li>
+<li><a href="https://artificialintelligenceact.eu/annex/3/" target="_blank" rel="noopener">EU AI Act Annex III: High-risk uses</a></li>
+<li><a href="https://www.iso.org/standard/77304.html" target="_blank" rel="noopener">ISO/IEC 23894: AI risk management</a></li>
+<li><a href="https://avidml.org/" target="_blank" rel="noopener">AI Vulnerability Database (AVID)</a></li>
+<li><a href="https://gdpr-info.eu/art-9-gdpr/" target="_blank" rel="noopener">GDPR Article 9: Special categories</a></li>
+<li><a href="https://www.hhs.gov/hipaa/for-professionals/index.html" target="_blank" rel="noopener">HHS: HIPAA for professionals</a></li>
+<li><a href="https://www.pcisecuritystandards.org/" target="_blank" rel="noopener">PCI Security Standards Council</a></li>
+<li><a href="https://www.copyright.gov/ai/" target="_blank" rel="noopener">U.S. Copyright Office: Copyright and AI</a></li>
+<li><a href="https://eur-lex.europa.eu/eli/dir/2019/790/oj" target="_blank" rel="noopener">EU Directive 2019/790 (Digital Single Market, DSM), Article 4 text and data mining (TDM)</a></li>
+<li><a href="https://www.edpb.europa.eu/our-work-tools/our-documents/opinion-board-art-64/opinion-282024-certain-data-protection-aspects_en" target="_blank" rel="noopener">European Data Protection Board (EDPB) Opinion 28/2024 on AI models</a></li>
+<li><a href="https://www.nist.gov/privacy-framework" target="_blank" rel="noopener">NIST Privacy Framework</a></li>
+<li><a href="https://gdpr-info.eu/art-5-gdpr/" target="_blank" rel="noopener">GDPR Article 5: Principles</a></li>
+<li><a href="https://gdpr-info.eu/art-17-gdpr/" target="_blank" rel="noopener">GDPR Article 17: Right to erasure</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" target="_blank" rel="noopener">NIST SP 800-88r2: Media sanitization</a></li>
+<li><a href="https://gdpr-info.eu/art-7-gdpr/" target="_blank" rel="noopener">GDPR Article 7: Conditions for consent</a></li>
+<li><a href="https://cloudsecurityalliance.org/artifacts/ai-controls-matrix" target="_blank" rel="noopener">CSA AI Controls Matrix</a></li>
+<li><a href="https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2" target="_blank" rel="noopener">American Institute of Certified Public Accountants (AICPA) SOC 2 overview</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/161/r1/final" target="_blank" rel="noopener">NIST SP 800-161r1: Supply Chain Risk Management</a></li>
+<li><a href="https://www.sec.gov/newsroom/press-releases/2023-139" target="_blank" rel="noopener">SEC cybersecurity incident disclosure rule</a></li>
+<li><a href="https://cyclonedx.org/capabilities/mlbom/" target="_blank" rel="noopener">CycloneDX ML-BOM</a></li>
+<li><a href="https://spdx.dev/" target="_blank" rel="noopener">SPDX</a></li>
+<li><a href="https://www.cisa.gov/sbom" target="_blank" rel="noopener">CISA SBOM resources</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility-ai" target="_blank" rel="noopener">Microsoft: AI shared responsibility model</a></li>
+<li><a href="https://confidentialcomputing.io/" target="_blank" rel="noopener">Confidential Computing Consortium</a></li>
+<li><a href="https://www.nvidia.com/en-us/data-center/solutions/confidential-computing/" target="_blank" rel="noopener">NVIDIA confidential computing</a></li>
+<li><a href="https://artificialintelligenceact.eu/article/14/" target="_blank" rel="noopener">EU AI Act Article 14: Human oversight</a></li>
+<li><a href="https://genai.owasp.org/resource/llm-applications-cybersecurity-and-governance-checklist-english/" target="_blank" rel="noopener">OWASP LLM AI Cybersecurity and Governance Checklist</a></li>
+<li><a href="https://arxiv.org/abs/1810.03993" target="_blank" rel="noopener">Model Cards for Model Reporting</a></li>
+<li><a href="https://artificialintelligenceact.eu/annex/4/" target="_blank" rel="noopener">EU AI Act Annex IV: Technical documentation</a></li>
+<li><a href="https://artificialintelligenceact.eu/article/50/" target="_blank" rel="noopener">EU AI Act Article 50: Transparency obligations</a></li>
+<li><a href="https://c2pa.org/" target="_blank" rel="noopener">C2PA</a></li>
+<li><a href="https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page" target="_blank" rel="noopener">New York City (NYC) Automated Employment Decision Tools (Local Law 144)</a></li>
+<li><a href="https://artificialintelligenceact.eu/article/4/" target="_blank" rel="noopener">EU AI Act Article 4: AI literacy</a></li>
+<li><a href="https://artificialintelligenceact.eu/article/26/" target="_blank" rel="noopener">EU AI Act Article 26: Deployer obligations</a></li>
+<li><a href="https://niccs.cisa.gov/workforce-development/nice-framework" target="_blank" rel="noopener">National Initiative for Cybersecurity Education (NICE) Workforce Framework</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/50/r1/final" target="_blank" rel="noopener">NIST SP 800-50r1: Cybersecurity and Privacy Learning Program</a></li>
+<li><a href="https://gandalf.lakera.ai/" target="_blank" rel="noopener">Gandalf prompt injection game (Lakera)</a></li>
+<li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a></li>
+<li><a href="https://www.kirkpatrickpartners.com/the-kirkpatrick-model/" target="_blank" rel="noopener">Kirkpatrick Model</a></li>
+</ul>
+</details>
+<details><summary>Domain 3: AI Data Management, Privacy, and Model Security (68 links)</summary>
+<ul>
+<li><a href="https://gdpr-info.eu/art-4-gdpr/" target="_blank" rel="noopener">GDPR Article 4: Definitions</a></li>
+<li><a href="https://gdpr-info.eu/art-28-gdpr/" target="_blank" rel="noopener">GDPR Article 28: Processor</a></li>
+<li><a href="https://www.dataprivacyframework.gov/" target="_blank" rel="noopener">EU-U.S. Data Privacy Framework</a></li>
+<li><a href="https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc_en" target="_blank" rel="noopener">European Commission: Standard contractual clauses</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/199/final" target="_blank" rel="noopener">Federal Information Processing Standard (FIPS) 199: Security categorization</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/sensitivity-labels" target="_blank" rel="noopener">Microsoft Purview sensitivity labels</a></li>
+<li><a href="https://openlineage.io/" target="_blank" rel="noopener">OpenLineage</a></li>
+<li><a href="https://www.dataprovenance.org/" target="_blank" rel="noopener">Data Provenance Initiative</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/86/final" target="_blank" rel="noopener">NIST SP 800-86: Forensics in incident response</a></li>
+<li><a href="https://csrc.nist.gov/pubs/ir/8387/final" target="_blank" rel="noopener">NIST IR 8387: Digital evidence preservation</a></li>
+<li><a href="https://www.cisa.gov/resources-tools/resources/ai-data-security-best-practices-securing-data-used-train-operate-ai-systems" target="_blank" rel="noopener">CISA: AI Data Security best practices</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" target="_blank" rel="noopener">NIST SP 800-88r2: Media sanitization</a></li>
+<li><a href="https://iapp.org/media/pdf/resource_center/pbd_implement_7found_principles.pdf" target="_blank" rel="noopener">Privacy by Design: 7 Foundational Principles (Cavoukian)</a></li>
+<li><a href="https://gdpr-info.eu/art-25-gdpr/" target="_blank" rel="noopener">GDPR Article 25</a></li>
+<li><a href="https://gdpr-info.eu/art-5-gdpr/" target="_blank" rel="noopener">GDPR Article 5: Principles</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/226/final" target="_blank" rel="noopener">NIST SP 800-226: Differential privacy guidelines</a></li>
+<li><a href="https://arxiv.org/abs/1607.00133" target="_blank" rel="noopener">Deep Learning with Differential Privacy (Abadi et al.)</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/188/final" target="_blank" rel="noopener">NIST SP 800-188: De-identifying government data</a></li>
+<li><a href="https://gdpr-info.eu/" target="_blank" rel="noopener">GDPR text</a></li>
+<li><a href="https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html" target="_blank" rel="noopener">HHS: HIPAA de-identification</a></li>
+<li><a href="https://www.pcisecuritystandards.org/" target="_blank" rel="noopener">PCI Security Standards Council</a></li>
+<li><a href="https://cppa.ca.gov/" target="_blank" rel="noopener">California Privacy Protection Agency</a></li>
+<li><a href="https://www.edpb.europa.eu/our-work-tools/our-documents/opinion-board-art-64/opinion-282024-certain-data-protection-aspects_en" target="_blank" rel="noopener">EDPB Opinion 28/2024 on AI models</a></li>
+<li><a href="https://gdpr-info.eu/art-16-gdpr/" target="_blank" rel="noopener">GDPR Article 16: Rectification</a></li>
+<li><a href="https://arxiv.org/abs/1912.03817" target="_blank" rel="noopener">Machine Unlearning (SISA: sharded, isolated, sliced and aggregated training)</a></li>
+<li><a href="https://slsa.dev/" target="_blank" rel="noopener">SLSA (Supply-chain Levels for Software Artifacts) framework</a></li>
+<li><a href="https://arxiv.org/abs/1811.00636" target="_blank" rel="noopener">Spectral signatures in backdoor attacks (Tran et al.)</a></li>
+<li><a href="https://arxiv.org/abs/2311.17035" target="_blank" rel="noopener">Scalable extraction of training data (Nasr et al.)</a></li>
+<li><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" target="_blank" rel="noopener">NIST AI 100-2 E2025</a></li>
+<li><a href="https://owasp.org/www-project-machine-learning-security-top-10/" target="_blank" rel="noopener">OWASP Machine Learning Security Top 10</a></li>
+<li><a href="https://huggingface.co/docs/hub/security" target="_blank" rel="noopener">Hugging Face Hub security</a></li>
+<li><a href="https://dvc.org/" target="_blank" rel="noopener">DVC: Data Version Control</a></li>
+<li><a href="https://lakefs.io/" target="_blank" rel="noopener">lakeFS</a></li>
+<li><a href="https://www.nature.com/articles/s41586-024-07566-y" target="_blank" rel="noopener">AI models collapse when trained on recursively generated data (Nature)</a></li>
+<li><a href="https://docs.sdv.dev/sdv" target="_blank" rel="noopener">Synthetic Data Vault (SDV) documentation</a></li>
+<li><a href="https://cloudsecurityalliance.org/artifacts/ai-controls-matrix" target="_blank" rel="noopener">CSA AI Controls Matrix</a></li>
+<li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP LLM02: Sensitive Information Disclosure</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/52/r2/final" target="_blank" rel="noopener">NIST SP 800-52r2: TLS guidelines</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">NIST FIPS 203 (post-quantum key encapsulation)</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final" target="_blank" rel="noopener">NIST SP 800-57 Part 1: Key management</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Secrets Management Cheat Sheet</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/140-3/final" target="_blank" rel="noopener">FIPS 140-3</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/162/upd2/final" target="_blank" rel="noopener">NIST SP 800-162: attribute-based access control (ABAC)</a></li>
+<li><a href="https://www.openpolicyagent.org/" target="_blank" rel="noopener">Open Policy Agent</a></li>
+<li><a href="https://www.nsa.gov/Resources/NSA-Media-Destruction-Guidance/" target="_blank" rel="noopener">National Security Agency (NSA) media destruction guidance</a></li>
+<li><a href="https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm" target="_blank" rel="noopener">Federal Reserve SR 11-7: Model Risk Management</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI RMF</a></li>
+<li><a href="https://arxiv.org/abs/1810.03993" target="_blank" rel="noopener">Model Cards for Model Reporting</a></li>
+<li><a href="https://huggingface.co/docs/hub/model-cards" target="_blank" rel="noopener">Hugging Face: model cards</a></li>
+<li><a href="https://mlflow.org/docs/latest/ml/model-registry/" target="_blank" rel="noopener">MLflow Model Registry</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/218/a/final" target="_blank" rel="noopener">NIST SP 800-218A: Secure Software Development Framework (SSDF) for GenAI</a></li>
+<li><a href="https://github.com/sigstore/model-transparency" target="_blank" rel="noopener">OpenSSF/Sigstore model signing</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Prompt Injection Prevention Cheat Sheet</a></li>
+<li><a href="https://www.evidentlyai.com/ml-in-production/data-drift" target="_blank" rel="noopener">Evidently AI: ML monitoring guides</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/92/final" target="_blank" rel="noopener">NIST SP 800-92: Log management</a></li>
+<li><a href="https://www.nist.gov/privacy-framework" target="_blank" rel="noopener">NIST Privacy Framework</a></li>
+<li><a href="https://www.rand.org/pubs/research_reports/RRA2849-1.html" target="_blank" rel="noopener">RAND: Securing AI Model Weights</a></li>
+<li><a href="https://arxiv.org/abs/1609.02943" target="_blank" rel="noopener">Stealing ML models via prediction APIs (Tramèr et al.)</a></li>
+<li><a href="https://atlas.mitre.org/" target="_blank" rel="noopener">MITRE ATLAS</a></li>
+<li><a href="https://arxiv.org/abs/2301.10226" target="_blank" rel="noopener">A Watermark for Large Language Models (Kirchenbauer et al.)</a></li>
+<li><a href="https://arxiv.org/abs/1802.04633" target="_blank" rel="noopener">Watermarking deep neural networks (DNNs) by backdooring (Adi et al.)</a></li>
+<li><a href="https://huggingface.co/docs/safetensors/index" target="_blank" rel="noopener">Safetensors</a></li>
+<li><a href="https://huggingface.co/docs/hub/security-pickle" target="_blank" rel="noopener">Hugging Face: pickle security</a></li>
+<li><a href="https://arxiv.org/abs/2006.03463" target="_blank" rel="noopener">Sponge Examples (Shumailov et al.)</a></li>
+<li><a href="https://arxiv.org/abs/2302.10149" target="_blank" rel="noopener">Poisoning Web-Scale Training Datasets is Practical (Carlini et al.)</a></li>
+<li><a href="https://www.sigstore.dev/" target="_blank" rel="noopener">Sigstore</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/161/r1/final" target="_blank" rel="noopener">NIST SP 800-161r1: Supply chain risk management</a></li>
+<li><a href="https://arxiv.org/abs/2401.05566" target="_blank" rel="noopener">Sleeper Agents (Hubinger et al.)</a></li>
+</ul>
+</details>
+<details><summary>Domain 4: Secure AI Architecture, Engineering, and Identity and Access Management (IAM) (51 links)</summary>
+<ul>
+<li><a href="https://www.cisa.gov/securebydesign" target="_blank" rel="noopener">CISA Secure by Design</a></li>
+<li><a href="https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development" target="_blank" rel="noopener">CISA/NCSC: Guidelines for Secure AI System Development</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/207/final" target="_blank" rel="noopener">NIST SP 800-207: Zero Trust Architecture</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Threat Modeling Cheat Sheet</a></li>
+<li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP LLM08: Vector and Embedding Weaknesses</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats" target="_blank" rel="noopener">Microsoft: STRIDE threat categories</a></li>
+<li><a href="https://adr.github.io/" target="_blank" rel="noopener">Architecture decision records</a></li>
+<li><a href="https://cloudsecurityalliance.org/artifacts/ai-controls-matrix" target="_blank" rel="noopener">CSA AI Controls Matrix</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility-ai" target="_blank" rel="noopener">Microsoft: AI shared responsibility model</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/draft/basic/security_best_practices" target="_blank" rel="noopener">MCP security best practices</a></li>
+<li><a href="https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/" target="_blank" rel="noopener">OWASP Agentic AI: Threats and Mitigations</a></li>
+<li><a href="https://www.oligo.security/blog/shadowray-attack-ai-workloads-actively-exploited-in-the-wild" target="_blank" rel="noopener">ShadowRay: attacks on exposed Ray clusters (Oligo)</a></li>
+<li><a href="https://www.cisecurity.org/cis-benchmarks" target="_blank" rel="noopener">CIS Benchmarks</a></li>
+<li><a href="https://gvisor.dev/" target="_blank" rel="noopener">gVisor</a></li>
+<li><a href="https://firecracker-microvm.github.io/" target="_blank" rel="noopener">Firecracker microVMs</a></li>
+<li><a href="https://arxiv.org/abs/2006.03463" target="_blank" rel="noopener">Sponge Examples (Shumailov et al.)</a></li>
+<li><a href="https://docs.nvidia.com/datacenter/tesla/mig-user-guide/" target="_blank" rel="noopener">NVIDIA Multi-Instance GPU user guide</a></li>
+<li><a href="https://blog.trailofbits.com/2024/01/16/leftoverlocals-listening-to-llm-responses-through-leaked-gpu-local-memory/" target="_blank" rel="noopener">LeftoverLocals (Trail of Bits)</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" target="_blank" rel="noopener">NIST SP 800-53r5 (physical and environmental protection, or PE, controls)</a></li>
+<li><a href="https://owasp.org/www-project-top-10-ci-cd-security-risks/" target="_blank" rel="noopener">OWASP Top 10 CI/CD Security Risks</a></li>
+<li><a href="https://slsa.dev/" target="_blank" rel="noopener">SLSA framework</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/218/a/final" target="_blank" rel="noopener">NIST SP 800-218A</a></li>
+<li><a href="https://www.cisa.gov/resources-tools/resources/ai-data-security-best-practices-securing-data-used-train-operate-ai-systems" target="_blank" rel="noopener">CISA: AI Data Security best practices</a></li>
+<li><a href="https://openlineage.io/" target="_blank" rel="noopener">OpenLineage</a></li>
+<li><a href="https://mlflow.org/docs/latest/ml/model-registry/" target="_blank" rel="noopener">MLflow Model Registry</a></li>
+<li><a href="https://www.promptfoo.dev/" target="_blank" rel="noopener">promptfoo (evals and red-team tests in CI)</a></li>
+<li><a href="https://arxiv.org/abs/1912.03817" target="_blank" rel="noopener">Machine Unlearning (SISA, Bourtoule et al.)</a></li>
+<li><a href="https://arxiv.org/abs/2209.02299" target="_blank" rel="noopener">A Survey of Machine Unlearning (Nguyen et al.)</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Prompt Injection Prevention Cheat Sheet</a></li>
+<li><a href="https://arxiv.org/abs/2403.14720" target="_blank" rel="noopener">Spotlighting (Hines et al.)</a></li>
+<li><a href="https://simonwillison.net/2023/Apr/25/dual-llm-pattern/" target="_blank" rel="noopener">The Dual LLM pattern (Simon Willison)</a></li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener">NIST AI 600-1: GenAI Profile</a></li>
+<li><a href="https://locust.io/" target="_blank" rel="noopener">Locust load testing</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Error Handling Cheat Sheet</a></li>
+<li><a href="https://principlesofchaos.org/" target="_blank" rel="noopener">Principles of Chaos Engineering</a></li>
+<li><a href="https://owasp.org/www-project-non-human-identities-top-10/" target="_blank" rel="noopener">OWASP Non-Human Identities Top 10</a></li>
+<li><a href="https://pages.nist.gov/800-63-4/" target="_blank" rel="noopener">NIST SP 800-63-4: Digital Identity Guidelines</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc8693" target="_blank" rel="noopener">Request for Comments (RFC) 8693: OAuth 2.0 Token Exchange (act claim)</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/92/final" target="_blank" rel="noopener">NIST SP 800-92: Log management</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc6749" target="_blank" rel="noopener">RFC 6749: OAuth 2.0</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc9449" target="_blank" rel="noopener">RFC 9449: DPoP</a></li>
+<li><a href="https://spiffe.io/" target="_blank" rel="noopener">SPIFFE</a></li>
+<li><a href="https://fidoalliance.org/passkeys/" target="_blank" rel="noopener">FIDO Alliance: Passkeys</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Secrets Management Cheat Sheet</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final" target="_blank" rel="noopener">NIST SP 800-57 Part 1</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/162/upd2/final" target="_blank" rel="noopener">NIST SP 800-162: ABAC</a></li>
+<li><a href="https://www.openpolicyagent.org/" target="_blank" rel="noopener">Open Policy Agent</a></li>
+<li><a href="https://www.cedarpolicy.com/" target="_blank" rel="noopener">Cedar policy language</a></li>
+<li><a href="https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/" target="_blank" rel="noopener">Zanzibar: Google's authorization system</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc7644" target="_blank" rel="noopener">RFC 7644: SCIM protocol</a></li>
+<li><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener">OpenTelemetry GenAI semantic conventions</a></li>
+</ul>
+</details>
+<details><summary>Domain 5: Secure AI Operations and Incident Response (IR) (45 links)</summary>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" target="_blank" rel="noopener">NIST SP 800-53r5 (AC-5, AC-6)</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener">NIST SP 800-61r3: Incident Response</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI RMF (Govern 2: roles and accountability)</a></li>
+<li><a href="https://artificialintelligenceact.eu/article/14/" target="_blank" rel="noopener">EU AI Act Article 14: Human oversight</a></li>
+<li><a href="https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages" target="_blank" rel="noopener">CISA Tabletop Exercise Packages</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/84/final" target="_blank" rel="noopener">NIST SP 800-84: Test, training and exercise programs</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/128/upd1/final" target="_blank" rel="noopener">NIST SP 800-128: Security-Focused Configuration Management</a></li>
+<li><a href="https://opengitops.dev/" target="_blank" rel="noopener">OpenGitOps principles</a></li>
+<li><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener">OpenTelemetry semantic conventions for GenAI</a></li>
+<li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP LLM Top 10</a></li>
+<li><a href="https://atlas.mitre.org/" target="_blank" rel="noopener">MITRE ATLAS</a></li>
+<li><a href="https://incidentdatabase.ai/" target="_blank" rel="noopener">AI Incident Database</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/92/final" target="_blank" rel="noopener">NIST SP 800-92: Log management</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/86/final" target="_blank" rel="noopener">NIST SP 800-86: Forensics in incident response</a></li>
+<li><a href="https://microsoft.github.io/presidio/" target="_blank" rel="noopener">Microsoft Presidio</a></li>
+<li><a href="https://www.nist.gov/privacy-framework" target="_blank" rel="noopener">NIST Privacy Framework</a></li>
+<li><a href="https://www.evidentlyai.com/ml-in-production/data-drift" target="_blank" rel="noopener">Evidently AI: data drift</a></li>
+<li><a href="https://embracethered.com/blog/posts/2023/bing-chat-data-exfiltration-poc-and-fix/" target="_blank" rel="noopener">Embrace The Red: data exfiltration via markdown images</a></li>
+<li><a href="https://owasp.org/www-project-non-human-identities-top-10/" target="_blank" rel="noopener">OWASP Non-Human Identities Top 10</a></li>
+<li><a href="https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/" target="_blank" rel="noopener">OWASP Agentic AI: Threats and Mitigations</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Secrets Management Cheat Sheet</a></li>
+<li><a href="https://github.com/sigstore/model-transparency" target="_blank" rel="noopener">OpenSSF/Sigstore model signing</a></li>
+<li><a href="https://owasp.org/www-project-top-10-ci-cd-security-risks/" target="_blank" rel="noopener">OWASP Top 10 CI/CD Security Risks</a></li>
+<li><a href="https://saif.google/" target="_blank" rel="noopener">Google Secure AI Framework (SAIF)</a></li>
+<li><a href="https://avidml.org/" target="_blank" rel="noopener">AI Vulnerability Database (AVID)</a></li>
+<li><a href="https://www.cve.org/" target="_blank" rel="noopener">CVE Program</a></li>
+<li><a href="https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc" target="_blank" rel="noopener">CISA SSVC</a></li>
+<li><a href="https://www.first.org/epss/" target="_blank" rel="noopener">FIRST EPSS</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV Catalog</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final" target="_blank" rel="noopener">NIST SP 800-40r4: Patch management</a></li>
+<li><a href="https://osv.dev/" target="_blank" rel="noopener">OSV (Open Source Vulnerabilities) database</a></li>
+<li><a href="https://securityscorecards.dev/" target="_blank" rel="noopener">OpenSSF Scorecard</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/55/v1/final" target="_blank" rel="noopener">NIST SP 800-55: Measurement guide</a></li>
+<li><a href="https://artificialintelligenceact.eu/article/73/" target="_blank" rel="noopener">EU AI Act Article 73: Serious incident reporting</a></li>
+<li><a href="https://gdpr-info.eu/art-33-gdpr/" target="_blank" rel="noopener">GDPR Article 33: Breach notification</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc3227" target="_blank" rel="noopener">RFC 3227: Evidence collection and archiving</a></li>
+<li><a href="https://atlas.mitre.org/studies" target="_blank" rel="noopener">MITRE ATLAS case studies</a></li>
+<li><a href="https://attack.mitre.org/groups/" target="_blank" rel="noopener">MITRE ATT&amp;CK: Groups</a></li>
+<li><a href="https://arxiv.org/abs/1912.03817" target="_blank" rel="noopener">Machine Unlearning (SISA)</a></li>
+<li><a href="https://www.promptfoo.dev/" target="_blank" rel="noopener">promptfoo</a></li>
+<li><a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">garak LLM vulnerability scanner</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" target="_blank" rel="noopener">NIST SP 800-34r1: Contingency planning</a></li>
+<li><a href="https://martinfowler.com/bliki/CircuitBreaker.html" target="_blank" rel="noopener">Circuit breaker pattern (Martin Fowler)</a></li>
+<li><a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">Google Site Reliability Engineering (SRE): Postmortem culture</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" target="_blank" rel="noopener">NIST SP 800-88r2: Media sanitization</a></li>
+</ul>
+</details>
+<details><summary>Domain 6: AI Threats, Testing, and Lifecycle Management (42 links)</summary>
+<ul>
+<li><a href="https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro" target="_blank" rel="noopener">CSA MAESTRO agentic AI threat modeling</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Threat Modeling Cheat Sheet</a></li>
+<li><a href="https://linddun.org/" target="_blank" rel="noopener">LINDDUN</a></li>
+<li><a href="https://atlas.mitre.org/" target="_blank" rel="noopener">MITRE ATLAS</a></li>
+<li><a href="https://www.cisa.gov/topics/physical-security/insider-threat-mitigation" target="_blank" rel="noopener">CISA: Insider threat mitigation</a></li>
+<li><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final" target="_blank" rel="noopener">NIST AI 100-2 E2025</a></li>
+<li><a href="https://github.com/Trusted-AI/adversarial-robustness-toolbox" target="_blank" rel="noopener">Adversarial Robustness Toolbox</a></li>
+<li><a href="https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/" target="_blank" rel="noopener">OWASP Agentic AI: Threats and Mitigations</a></li>
+<li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a></li>
+<li><a href="https://arxiv.org/abs/2006.03463" target="_blank" rel="noopener">Sponge Examples (Shumailov et al.)</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/218/a/final" target="_blank" rel="noopener">NIST SP 800-218A: SSDF Community Profile for GenAI</a></li>
+<li><a href="https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development" target="_blank" rel="noopener">CISA/NCSC: Guidelines for Secure AI System Development</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Secrets Management Cheat Sheet</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/128/upd1/final" target="_blank" rel="noopener">NIST SP 800-128: Configuration management</a></li>
+<li><a href="https://dvc.org/" target="_blank" rel="noopener">DVC: Data Version Control</a></li>
+<li><a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">Google SRE: Canarying releases</a></li>
+<li><a href="https://martinfowler.com/bliki/BlueGreenDeployment.html" target="_blank" rel="noopener">Martin Fowler: Blue-green deployment</a></li>
+<li><a href="https://cloudsecurityalliance.org/star" target="_blank" rel="noopener">CSA STAR registry</a></li>
+<li><a href="https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2" target="_blank" rel="noopener">AICPA SOC 2 overview</a></li>
+<li><a href="https://artificialintelligenceact.eu/article/25/" target="_blank" rel="noopener">EU AI Act Article 25: Responsibilities along the value chain</a></li>
+<li><a href="https://huggingface.co/docs/hub/repositories-licenses" target="_blank" rel="noopener">Hugging Face: model licenses</a></li>
+<li><a href="https://www.sigstore.dev/" target="_blank" rel="noopener">Sigstore</a></li>
+<li><a href="https://slsa.dev/" target="_blank" rel="noopener">SLSA framework</a></li>
+<li><a href="https://github.com/sigstore/model-transparency" target="_blank" rel="noopener">OpenSSF/Sigstore model signing</a></li>
+<li><a href="https://cyclonedx.org/capabilities/mlbom/" target="_blank" rel="noopener">CycloneDX ML-BOM</a></li>
+<li><a href="https://spdx.dev/" target="_blank" rel="noopener">SPDX</a></li>
+<li><a href="https://www.cisa.gov/sbom" target="_blank" rel="noopener">CISA SBOM resources</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security/ai-red-team/" target="_blank" rel="noopener">Microsoft AI Red Team guidance</a></li>
+<li><a href="https://arxiv.org/abs/2501.07238" target="_blank" rel="noopener">Lessons from red teaming 100 GenAI products (Microsoft)</a></li>
+<li><a href="https://github.com/Azure/PyRIT" target="_blank" rel="noopener">PyRIT</a></li>
+<li><a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">garak</a></li>
+<li><a href="https://www.promptfoo.dev/" target="_blank" rel="noopener">promptfoo</a></li>
+<li><a href="https://arxiv.org/abs/2310.08419" target="_blank" rel="noopener">PAIR: Jailbreaking black-box LLMs in twenty queries</a></li>
+<li><a href="https://www.first.org/cvss/" target="_blank" rel="noopener">FIRST CVSS</a></li>
+<li><a href="https://owasp.org/www-community/OWASP_Risk_Rating_Methodology" target="_blank" rel="noopener">OWASP Risk Rating Methodology</a></li>
+<li><a href="https://arxiv.org/abs/2406.10279" target="_blank" rel="noopener">Package hallucinations study (Spracklen et al.)</a></li>
+<li><a href="https://cwe.mitre.org/" target="_blank" rel="noopener">MITRE CWE</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI RMF (Govern and Manage)</a></li>
+<li><a href="https://arxiv.org/abs/1706.06083" target="_blank" rel="noopener">Towards Deep Learning Models Resistant to Adversarial Attacks (Madry et al.)</a></li>
+<li><a href="https://owaspai.org/" target="_blank" rel="noopener">OWASP AI Exchange</a></li>
+<li><a href="https://www.iso.org/standard/77304.html" target="_blank" rel="noopener">ISO/IEC 23894</a></li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener">NIST AI 600-1: GenAI Profile</a></li>
+</ul>
+</details>
+<h2>How this site was made</h2>
+<p>The study guide, flash cards and questions were written with an AI assistant (Claude, by Anthropic) from the public ISC2 pilot exam outline and the sources linked above, then reviewed and revised over several rounds. Exam questions follow common item-writing guidance: one correct answer, plausible distractors, no wording shared between question and answer, and acronyms spelled out.</p></main>
+<footer class="disc">Unofficial study aid. Not affiliated with, sponsored or endorsed by ISC2. ISC2 and its certification names are trademarks of their owner. Content was written with AI assistance and may contain errors; check facts against the official exam outline and the references before relying on them.</footer>
+
+</body>
+</html>
